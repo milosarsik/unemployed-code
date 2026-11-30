@@ -1,15 +1,15 @@
 .array-lab {
-  --lab-paper: #101d30;
-  --lab-line: #49647c;
-  --lab-text: #eef6ff;
-  --lab-muted: #b7c8db;
-  --lab-ice: #9cecf9;
-  --lab-gold: #ffd68a;
+  --lab-paper: #1d2430;
+  --lab-line: #566378;
+  --lab-text: #F4F0E5;
+  --lab-muted: #bec2cd;
+  --lab-ice: #5BDCF6;
+  --lab-gold: #FFAD66;
   margin-block: 1.6rem 2.3rem;
   padding: clamp(.9rem, 2.75vw, 1.6rem);
   border: 1px solid var(--lab-line);
   border-radius: .85rem;
-  background: radial-gradient(ellipse at 85% 0%, #1c3554, transparent 68%), var(--lab-paper);
+  background: radial-gradient(ellipse at 85% 0%, #233a78, transparent 68%), var(--lab-paper);
   color: var(--lab-text);
 }
 
@@ -40,7 +40,7 @@
   padding: .3rem .14rem;
   border: 1px solid var(--lab-line);
   border-radius: .5rem;
-  background: #0c1829;
+  background: #171C25;
   box-shadow: inset 0 -.18rem #050e1c80;
   color: var(--lab-text);
   font-family: var(--mono, ui-monospace, monospace);
@@ -99,7 +99,7 @@
   padding: .45rem .65rem;
   border: 1px solid var(--lab-line);
   border-radius: .44rem;
-  background: #0c1829;
+  background: #171C25;
   color: var(--lab-text);
   font: 600 1rem/1.2 var(--mono, ui-monospace, monospace);
 }

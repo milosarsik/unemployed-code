@@ -412,6 +412,9 @@
       element('p', '', lesson.description),
     );
     if (lesson.problemUrl) header.append(link('back-link problem-link', 'View problem on LeetCode', lesson.problemUrl));
+    if (lesson.sections.some((section) => section.arrayTrace)) {
+      header.append(link('button button-light', 'Trace an insertion', '#insert-walkthrough'));
+    }
 
     const body = element('div', 'course-lesson-body');
     body.append(videoSection(lesson));
@@ -428,6 +431,12 @@
       }
       if (section.code) block.append(codeSnippet(section.code, section.language));
       body.append(block);
+      if (section.arrayTrace) {
+        const trace = element('section');
+        trace.id = 'insert-walkthrough';
+        trace.dataset.arrayTrace = '';
+        body.append(trace);
+      }
     }
     if (lesson.slug === 'arrays') {
       const arrayLab = element('section');
@@ -471,7 +480,10 @@
     const wrap = element('div', 'wrap course-shell');
     wrap.append(courseSidebar(course, lesson), lesson ? renderLesson(course, lesson, sequence) : courseOverview(course, sequence));
     main.append(wrap);
-    if (lesson?.slug === 'arrays') window.mountArrayLab?.();
+    if (lesson?.slug === 'arrays') {
+      window.mountArrayTrace?.();
+      window.mountArrayLab?.();
+    }
   }
 
   function renderCatalog(catalog) {

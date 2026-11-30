@@ -1,0 +1,175 @@
+.array-trace {
+  --trace-bg: #171c25;
+  --trace-dark: #10151e;
+  --trace-line: #455468;
+  --trace-cream: #f4f0e5;
+  --trace-muted: #b7c2d0;
+  --trace-cyan: #5bdcf6;
+  --trace-purple: #b493ff;
+  margin-block: clamp(1.35rem, 4.5vw, 2.4rem);
+  max-width: 72ch;
+  padding: clamp(.85rem, 3.15vw, 1.8rem);
+  border: 1px solid var(--trace-line);
+  border-radius: .85rem;
+  background: radial-gradient(ellipse at 100% 0%, #233550, transparent 65%), var(--trace-bg);
+  color: var(--trace-cream);
+}
+
+.array-trace h2 {
+  margin-bottom: .4rem;
+  font-size: clamp(1.5rem, 4vw, 2.35rem);
+}
+
+.array-trace-intro {
+  color: var(--trace-muted);
+}
+
+.array-trace-code {
+  min-height: 4.4rem;
+  margin-block: 1rem .75rem;
+  padding: .55rem .75rem;
+  border: 1px solid #36485a;
+  border-inline-start: .2rem solid var(--trace-cyan);
+  border-radius: .42rem;
+  background: var(--trace-dark);
+  color: var(--trace-cyan);
+  font: 500 clamp(.86rem, 1.85vw, 1rem)/1.55 var(--mono, ui-monospace, monospace);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.array-trace-board {
+  position: relative;
+  padding-top: .3rem;
+}
+
+.array-trace-cells {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(.22rem, 1.4vw, .7rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.array-trace-cell {
+  display: grid;
+  min-width: 0;
+  min-height: clamp(3rem, 7.25vw, 5.6rem);
+  align-content: center;
+  justify-items: center;
+  gap: .14rem;
+  padding: .35rem .14rem;
+  border: 1px solid var(--trace-line);
+  border-radius: .52rem;
+  background: #212b39;
+  box-shadow: inset 0 -.2rem #10151e80;
+  text-align: center;
+}
+
+.array-trace-index {
+  color: var(--trace-muted);
+  font: .76rem/1.2 var(--mono, ui-monospace, monospace);
+}
+
+.array-trace-value,
+.array-trace-flyer {
+  font: 700 clamp(1.04rem, 4vw, 1.92rem)/1.16 var(--mono, ui-monospace, monospace);
+}
+
+.array-trace-cell[data-state='empty'] {
+  border-style: dashed;
+  background: var(--trace-dark);
+  color: var(--trace-muted);
+}
+
+.array-trace-cell[data-state='source'] {
+  border-color: var(--trace-purple);
+  background: #30274a;
+  color: #e8deff;
+}
+
+.array-trace-cell[data-state='target'] {
+  border-color: var(--trace-cyan);
+  background: #1d4552;
+  color: var(--trace-cyan);
+}
+
+.array-trace-cell[data-arriving] .array-trace-value {
+  opacity: 0;
+}
+
+.array-trace-flyer {
+  position: absolute;
+  z-index: 1;
+  padding: .15em .3em;
+  transform: translate(-50%, -50%);
+  border-radius: .28rem;
+  background: var(--trace-cyan);
+  color: var(--trace-dark);
+  box-shadow: 0 .25rem .85rem #091118a6;
+  pointer-events: none;
+}
+
+.array-trace-meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .8rem;
+  margin-block: .65rem .8rem;
+  color: var(--trace-muted);
+  font: 500 clamp(.76rem, 1.9vw, .94rem)/1.45 var(--mono, ui-monospace, monospace);
+}
+
+.array-trace-meta strong {
+  color: var(--trace-cream);
+  font-size: 1.04em;
+}
+
+.array-trace-status {
+  min-height: 3.25rem;
+  margin: 0 0 .65rem;
+  color: var(--trace-cream);
+  font-size: .96rem;
+  line-height: 1.48;
+}
+
+.array-trace-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.array-trace-controls button {
+  min-height: 44px;
+  padding: .4rem .66rem;
+  border: 1px solid var(--trace-line);
+  border-radius: .42rem;
+  background: var(--trace-dark);
+  color: var(--trace-cream);
+  font: 700 .9rem/1.25 var(--body, system-ui, sans-serif);
+}
+
+.array-trace-controls button[data-trace-next] {
+  border-color: var(--trace-cyan);
+  background: var(--trace-cyan);
+  color: var(--trace-dark);
+}
+
+.array-trace-controls button[aria-disabled='true'] {
+  opacity: .5;
+  cursor: default;
+}
+
+.array-trace-controls button:not([aria-disabled='true']):hover {
+  border-color: var(--trace-cyan);
+}
+
+.array-trace-controls button[data-trace-next]:not([aria-disabled='true']):hover {
+  background: #a0f0ff;
+}
+
+.array-trace-controls button:focus-visible {
+  outline: 2px solid var(--trace-cyan);
+  outline-offset: 3px;
+}

@@ -23,6 +23,7 @@ window.articles = [
       },
       {
         heading: "Shift values to preserve their order",
+        arrayTrace: true,
         paragraphs: [
           "To insert 25 at index 2 into [10, 20, 30, 40] with capacity 5, move 40 to index 4 first, then move 30 to index 3. Write 25 at index 2 and increase length. Copying from the right preserves each value until it has moved.",
           "From [10, 20, 25, 30, 40], delete index 1 by saving 20 and shifting each following value one slot left, starting with 25. Decrease length and clear the stale last slot. The active sequence becomes [10, 25, 30, 40].",
