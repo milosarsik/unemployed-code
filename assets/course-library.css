@@ -37,9 +37,10 @@
 
 .library-home .library-intro h1 {
   color: var(--library-text);
-  font-size: clamp(3.5rem, 6.85vw, 7rem);
+  font-size: clamp(3.5rem, 6.85vw, 5.6rem);
   line-height: .88;
   letter-spacing: -.087em;
+  overflow-wrap: anywhere;
 }
 
 .library-home .library-intro h1 span {

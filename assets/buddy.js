@@ -134,6 +134,15 @@
     pet.style.setProperty('--pet-y', `${point.y}px`);
   }
 
+  function clampDock(x, y) {
+    const right = document.documentElement.clientWidth - pet.offsetWidth - 12;
+    const bottom = window.innerHeight - pet.offsetHeight - 12;
+    return {
+      x: Math.round(Math.max(12, Math.min(right, x))),
+      y: Math.round(Math.max(24, Math.min(bottom, y))),
+    };
+  }
+
   function takeCoffeeBreak() {
     rest();
     setScene('coffee');
@@ -252,9 +261,7 @@
       pet.dataset.dragging = 'true';
       rest();
     }
-    const x = Math.max(12, Math.min(document.documentElement.clientWidth - pet.offsetWidth - 12, drag.left + dx));
-    const y = Math.max(24, Math.min(window.innerHeight - pet.offsetHeight - 12, drag.top + dy));
-    setDock({ x: Math.round(x), y: Math.round(y) });
+    setDock(clampDock(drag.left + dx, drag.top + dy));
   });
 
   function endDrag(event) {
@@ -321,7 +328,10 @@
     }
     schedule(step);
   }, { passive: true });
-  window.addEventListener('resize', () => schedule());
+  window.addEventListener('resize', () => {
+    if (settings.open && dock) setDock(clampDock(dock.x, dock.y));
+    schedule();
+  });
   body.addEventListener('toggle', () => schedule(), true);
   function restorePreference() {
     visible = !read(storageKey, 'off');
