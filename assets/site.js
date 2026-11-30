@@ -462,21 +462,51 @@
     return toolbar;
   }
 
-  function lessonContents(sections, checks) {
+  function lessonContents(sections, checks, resources) {
     const nav = element('nav', 'lesson-contents');
     const heading = element('h2', '', 'On this page');
     heading.id = 'lesson-contents-title';
     nav.setAttribute('aria-labelledby', heading.id);
     const items = [...sections];
     if (checks.length) items.push({ id: 'knowledge-check', heading: 'Knowledge check' });
+    if (resources.length) items.push({ id: 'lesson-resources', heading: 'Lesson resources' });
     const list = element('ul');
     for (const { id, heading: title } of items) {
       const item = element('li');
       item.append(link('', title, `#${id}`));
       list.append(item);
     }
-    nav.append(heading, list);
+    const meter = element('div', 'lesson-reading-progress');
+    meter.dataset.lessonReadingProgress = '';
+    meter.setAttribute('role', 'progressbar');
+    meter.setAttribute('aria-label', 'Lesson reading progress');
+    meter.setAttribute('aria-valuenow', '0');
+    nav.append(heading, list, meter);
     return nav;
+  }
+
+  function lessonResources(resources) {
+    const section = element('section', 'lesson-resources');
+    section.id = 'lesson-resources';
+    const heading = element('h2', '', 'Lesson resources');
+    heading.id = 'lesson-resources-title';
+    section.setAttribute('aria-labelledby', heading.id);
+    const list = element('ul');
+    for (const { label, href, download } of resources) {
+      const item = element('li');
+      if (href) {
+        const resource = link('', label, href);
+        if (download) resource.download = '';
+        item.append(resource);
+      } else {
+        const placeholder = element('span', 'lesson-resource-placeholder');
+        placeholder.append(element('span', '', label), element('small', '', 'Coming soon'));
+        item.append(placeholder);
+      }
+      list.append(item);
+    }
+    section.append(heading, list);
+    return section;
   }
 
   function lessonTable({ caption, headings, rows }) {
@@ -547,7 +577,9 @@
     const quiz = window.lessonChecks?.[lesson.slug];
     const checks = Array.isArray(quiz) ? quiz : quiz ? [quiz] : [];
     const chapters = lesson.sections.filter((section) => section.id);
-    if (chapters.length > 1) body.append(lessonContents(chapters, checks));
+    const resources = lesson.resources ?? [];
+    content.append(header);
+    if (chapters.length > 1) content.append(lessonContents(chapters, checks, resources));
     body.append(videoSection(lesson));
     for (const section of lesson.sections) {
       body.append(renderLessonSection(section));
@@ -567,8 +599,9 @@
       }
     }
     if (checks.length) body.append(lessonCheck(checks));
+    if (resources.length) body.append(lessonResources(resources));
     body.append(completionButton(lesson));
-    content.append(header, body, sequenceNavigation(course, sequence, index));
+    content.append(body, sequenceNavigation(course, sequence, index));
     return content;
   }
 

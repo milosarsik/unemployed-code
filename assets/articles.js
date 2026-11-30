@@ -6,6 +6,11 @@ window.articles = [
     description: "Calculate a slot’s memory address, trace how insertions and deletions move values, and implement a fixed-capacity array in Python.",
     minutes: 12,
     videoId: "",
+    resources: [
+      { label: "Download the slides" },
+      { label: "Download the lesson script" },
+      { label: "View the Python implementation on GitHub" },
+    ],
     sections: [
       {
         id: "memory-layout",

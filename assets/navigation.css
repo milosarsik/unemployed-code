@@ -50,15 +50,56 @@ html { scroll-padding-block-start: var(--site-nav-overlay); }
   gap: clamp(.7rem, 1.5vw, 1.15rem);
 }
 
-.uc-wordmark > img {
-  display: block;
-  width: clamp(7.8rem, 12vw, 9.85rem);
-  height: auto;
-  border-radius: .24rem;
+.unemployed .uc-wordmark {
+  --wordmark-blue: var(--blue);
+  align-self: center;
+  color: var(--ink);
 }
 
-.site-header .uc-wordmark > img {
-  width: clamp(7rem, 9vw, 8.5rem);
+.uc-wordmark-glyphs { display: none; }
+
+.unemployed .uc-wordmark:is(:hover, :focus-visible) {
+  --wordmark-blue: #254cdd;
+  color: var(--blue-dark);
+}
+
+@supports (mask-image: url('uc-wordmark.webp')) or (-webkit-mask-image: url('uc-wordmark.webp')) {
+  .uc-wordmark-text { display: none; }
+
+  .uc-wordmark-glyphs {
+    display: grid;
+    justify-items: center;
+    gap: .18rem;
+    width: clamp(7.8rem, 12vw, 9.85rem);
+  }
+
+  .site-header .uc-wordmark-glyphs {
+    width: clamp(6.5rem, 9vw, 7.5rem);
+  }
+
+  /* Crop the original artwork to its two text rows, leaving the cursor outside. */
+  .uc-wordmark-glyphs::before {
+    width: 100%;
+    aspect-ratio: 841 / 110;
+    background: currentColor;
+    -webkit-mask: url('uc-wordmark.webp') left top / 100% auto no-repeat;
+    mask: url('uc-wordmark.webp') left top / 100% auto no-repeat;
+    content: '';
+  }
+
+  .uc-wordmark-glyphs::after {
+    width: 43%;
+    aspect-ratio: 500 / 160;
+    background: var(--wordmark-blue);
+    -webkit-mask: url('uc-wordmark.webp') left bottom / 168.2% auto no-repeat;
+    mask: url('uc-wordmark.webp') left bottom / 168.2% auto no-repeat;
+    content: '';
+  }
+}
+
+@media (forced-colors: active) {
+  .uc-wordmark-text { display: block; }
+  .unemployed .uc-wordmark-glyphs { display: none; }
 }
 
 .course-menu {
@@ -279,6 +320,12 @@ body:has(.site-directory[open]) { overflow: hidden; }
   .unemployed .site-header .site-nav-actions > .site-nav-link { display: none; }
 
   .compact-nav-links { display: grid; border-block-start: 1px solid var(--nav-divider); }
+
+  .site-header .uc-wordmark-text {
+    max-width: 8rem;
+    text-align: center;
+    white-space: normal;
+  }
 }
 
 @media (max-width: 22rem) {
