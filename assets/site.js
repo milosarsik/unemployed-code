@@ -176,6 +176,8 @@
     const card = link(`course-card course-card-${course.slug}`, undefined, courseUrl(course));
     const copy = element('div', 'course-card-copy');
     const sequence = courseLessons(course);
+    card.dataset.courseKey = course.slug;
+    card.dataset.courseAvailability = sequence.length ? 'available' : 'upcoming';
     const meta = element('p', 'course-card-meta');
     const marker = element('span', 'course-card-marker');
     marker.setAttribute('aria-hidden', 'true');
@@ -209,25 +211,27 @@
   function mountCourseCatalog(catalog) {
     const cards = courses.map(courseCard);
     catalog.append(...cards);
-    const markers = cards.map((card) => card.querySelector('.course-card-marker'));
+    const entries = cards.map((card) => ({ card, marker: card.querySelector('.course-card-marker') }));
     let current;
     let frame;
 
     function update() {
       frame = undefined;
-      const positions = markers.map((marker) => {
+      const visible = entries.filter(({ card }) => !card.hidden);
+      const positions = visible.map(({ marker }) => {
         const bounds = marker.getBoundingClientRect();
         return bounds.top + bounds.height / 2;
       });
-      const last = positions.at(-1);
+      const first = positions[0] ?? 0;
+      const last = positions.at(-1) ?? first;
       const remainingScroll = Math.max(0, document.documentElement.scrollHeight - Math.ceil(window.scrollY + window.innerHeight));
       const readingLine = Math.max(window.innerHeight * .62, last - remainingScroll);
-      const length = last - positions[0];
-      const elapsed = Math.min(length, Math.max(0, readingLine - positions[0]));
+      const length = last - first;
+      const elapsed = Math.min(length, Math.max(0, readingLine - first));
       catalog.style.setProperty('--rail-length', `${length}px`);
       catalog.style.setProperty('--course-scroll', length ? elapsed / length : 0);
 
-      const next = cards[positions.findLastIndex((position) => position <= readingLine)];
+      const next = visible[positions.findLastIndex((position) => position <= readingLine)]?.card;
       if (next !== current) {
         current?.removeAttribute('data-current');
         next?.setAttribute('data-current', '');
@@ -242,11 +246,14 @@
     window.addEventListener('scroll', scheduleUpdate, { passive: true });
     window.addEventListener('resize', scheduleUpdate);
     window.addEventListener('pageshow', scheduleUpdate);
+    catalog.addEventListener('catalogfilterchange', scheduleUpdate);
     scheduleUpdate();
   }
 
   function courseSidebar(course, activeLesson) {
     const sidebar = element('nav', 'course-sidebar');
+    sidebar.id = 'course-syllabus';
+    sidebar.tabIndex = -1;
     sidebar.setAttribute('aria-label', `${course.title} course contents`);
 
     const title = element('h2', 'course-sidebar-title');
@@ -481,6 +488,8 @@
     }
     if (lesson.slug === 'arrays') {
       const arrayLab = element('section');
+      arrayLab.id = 'array-lab';
+      arrayLab.tabIndex = -1;
       arrayLab.dataset.arrayLab = '';
       body.append(arrayLab);
     }
@@ -489,6 +498,16 @@
     body.append(completionButton(lesson));
     content.append(header, body, sequenceNavigation(course, sequence, index));
     return content;
+  }
+
+  function courseToolbar(course, lesson) {
+    const toolbar = element('nav', 'wrap course-toolbar');
+    toolbar.setAttribute('aria-label', 'Course navigation');
+    const overview = link('', 'Overview', courseUrl(course));
+    if (!lesson) overview.setAttribute('aria-current', 'page');
+    toolbar.append(overview, link('', 'Syllabus', '#course-syllabus'));
+    if (lesson?.slug === 'arrays') toolbar.append(link('', 'Practice', '#array-lab'));
+    return toolbar;
   }
 
   function renderCourse(main) {
@@ -520,7 +539,7 @@
     document.querySelector('meta[name="description"]').content = current.description;
     const wrap = element('div', 'wrap course-shell');
     wrap.append(courseSidebar(course, lesson), lesson ? renderLesson(course, lesson, sequence) : courseOverview(course, sequence));
-    main.append(wrap);
+    main.append(courseToolbar(course, lesson), wrap);
     if (lesson?.slug === 'arrays') {
       window.mountArrayTrace?.();
       window.mountArrayLab?.();

@@ -1,23 +1,40 @@
+.unemployed {
+  --site-nav-height: 4.4rem;
+  --site-nav-overlay: calc(var(--site-nav-height) + 1px);
+}
+
 .unemployed .site-header {
-  --nav-background: var(--white);
-  --nav-divider: var(--rule);
+  --nav-background: rgb(251 248 239 / .68);
+  --nav-divider: rgb(68 81 102 / .26);
   --nav-accent: var(--blue);
   --nav-ink: var(--ink);
   position: relative;
   z-index: 8;
   border-color: var(--nav-divider);
-  background:
-    repeating-linear-gradient(119deg, transparent 0 5rem, #052bcb0b 5rem calc(5rem + 1px)),
-    var(--nav-background);
+  background: var(--nav-background);
+  -webkit-backdrop-filter: blur(.65rem) saturate(110%);
+  backdrop-filter: blur(.65rem) saturate(110%);
   color: var(--nav-ink);
 }
 
+.library-home .site-header {
+  --nav-background: rgb(251 248 239 / .58);
+  -webkit-backdrop-filter: blur(.375rem) saturate(110%);
+  backdrop-filter: blur(.375rem) saturate(110%);
+}
+
+.unemployed .skip:focus {
+  z-index: 9;
+}
+
 .site-header .header-inner {
-  min-height: 4.6rem;
+  min-height: var(--site-nav-height);
+  align-items: stretch;
 }
 
 .unemployed .site-header .brand {
   gap: .72rem;
+  align-self: center;
   color: var(--nav-ink);
   font-size: clamp(.94rem, 1.5vw, 1.12rem);
   transition: color .18s ease;
@@ -41,7 +58,9 @@
 }
 
 .site-header .site-nav {
-  gap: clamp(.2rem, 1.35vw, 1.15rem);
+  align-items: stretch;
+  gap: 0;
+  border-inline-start: 1px solid var(--nav-divider);
 }
 
 .course-menu {
@@ -54,7 +73,8 @@
   min-height: 44px;
   align-items: center;
   gap: .72rem;
-  padding-inline: .85rem;
+  padding-inline: clamp(.7rem, 2.1vw, 1.45rem);
+  border-inline-end: 1px solid var(--nav-divider);
   color: var(--nav-ink);
   cursor: pointer;
   font-weight: 700;
@@ -69,7 +89,11 @@
 }
 
 .course-menu > summary {
-  box-shadow: inset 0 -1px var(--nav-divider);
+  height: 100%;
+}
+
+.course-menu:has([aria-current]) > summary {
+  box-shadow: inset 0 -2px var(--nav-accent);
   color: var(--nav-accent);
 }
 
@@ -98,13 +122,13 @@
 
 .course-menu-panel {
   position: absolute;
-  inset: calc(100% + .6rem) 0 auto auto;
+  inset: 100% auto auto 0;
   display: grid;
-  width: 14rem;
+  width: 15rem;
   padding: .4rem;
   border: 1px solid #aeb9c9;
   border-block-start: 2px solid var(--nav-accent);
-  background: #fffdf7;
+  background: var(--white);
   box-shadow: 0 .65rem 1.7rem #24344b23;
 }
 
@@ -155,9 +179,106 @@
   display: none;
 }
 
+.course-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  margin-block-start: clamp(.85rem, 2.25vw, 1.6rem);
+  border-block: 1px solid var(--rule);
+}
+
+.course-toolbar a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: clamp(.7rem, 2vw, 1.2rem);
+  border-inline-end: 1px solid var(--rule);
+  color: var(--ink);
+  font: 600 .875rem/1.3 var(--mono);
+  text-decoration: none;
+}
+
+.course-toolbar a:is(:hover, :focus-visible, [aria-current]) {
+  background: var(--ice);
+  box-shadow: inset 0 -2px var(--blue);
+  color: var(--blue);
+}
+
+.unemployed .site-footer {
+  background: #eee9de;
+}
+
+.footer-map {
+  display: grid;
+  grid-template-columns: minmax(11rem, 1fr) minmax(0, 1.12fr);
+  gap: clamp(1.35rem, 4vw, 3.75rem);
+  padding-block: clamp(1.5rem, 4vw, 2.75rem);
+}
+
+.footer-lead {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: .65rem;
+}
+
+.footer-top {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: .78rem;
+  border: 1px solid #aeb2b7;
+  color: var(--blue-dark);
+  font-size: .9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-top:is(:hover, :focus-visible) {
+  border-color: var(--blue);
+  background: var(--white);
+  color: var(--blue);
+}
+
+.footer-sitemap {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(.8rem, 3vw, 1.8rem);
+}
+
+.unemployed .footer-group h2 {
+  padding-block-end: .55rem;
+  border-block-end: 1px solid var(--rule);
+  color: var(--ink);
+  font: 600 .875rem/1.4 var(--mono);
+  letter-spacing: 0;
+}
+
+.footer-group ul {
+  margin: .16rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-group a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--muted);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.footer-group a:is(:hover, :focus-visible) {
+  color: var(--blue);
+  text-decoration: underline;
+}
+
 @media (max-width: 35rem) {
+  .unemployed {
+    --site-nav-height: 4.25rem;
+  }
+
   .site-header .header-inner {
-    min-height: 4.25rem;
     gap: .5rem;
     flex-wrap: nowrap;
   }
@@ -176,6 +297,30 @@
   }
 
   .course-menu-panel {
-    width: min(14rem, calc(100vw - 2 * var(--gutter)));
+    inset-inline: auto 0;
+    width: min(15rem, calc(100vw - 2 * var(--gutter)));
+  }
+
+  .footer-map {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-lead {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .footer-top {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 22rem) {
+  .footer-lead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footer-top {
+    justify-self: start;
   }
 }

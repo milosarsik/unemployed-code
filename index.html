@@ -9,25 +9,27 @@
   <link rel="icon" href="./assets/uc-avatar.webp" type="image/webp">
   <link rel="stylesheet" href="./assets/course-base.css?v=light">
   <link rel="stylesheet" href="./assets/unemployed.css?v=light">
-  <link rel="stylesheet" href="./assets/course-library.css?v=light">
+  <link rel="stylesheet" href="./assets/course-library.css?v=browse">
+  <link rel="stylesheet" href="./assets/library-explore.css">
   <link rel="stylesheet" href="./assets/buddy.css?v=light">
   <link rel="stylesheet" href="./assets/buddy-coffee.css">
-  <link rel="stylesheet" href="./assets/navigation.css?v=light">
+  <link rel="stylesheet" href="./assets/navigation.css?v=browse">
   <script defer src="./assets/articles.js"></script>
   <script defer src="./assets/checks.js"></script>
-  <script defer src="./assets/site.js"></script>
+  <script defer src="./assets/site.js?v=browse"></script>
+  <script defer src="./assets/library-explore.js"></script>
   <script defer src="./assets/buddy.js?v=roaming"></script>
 </head>
 <body class="unemployed library-home">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="brand" href="./"><img class="brand-mark" src="./assets/uc-avatar.webp" width="40" height="40" alt=""><span>Unemployed Code</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <details class="course-menu">
           <summary><span class="wide-menu-label">Courses</span><span class="compact-menu-label">Menu</span></summary>
           <div class="course-menu-panel">
-            <a href="#courses">All courses</a>
+            <a href="#courses">Course catalog</a>
             <a href="./course.html?course=dsa" data-nav-course="dsa">DSA</a>
             <a href="./course.html?course=leetcode" data-nav-course="leetcode">LeetCode</a>
             <a href="./course.html?course=interviews" data-nav-course="interviews">Interviews</a>
@@ -53,20 +55,37 @@
           </div>
         </div>
       </div>
-      <nav class="course-stills" aria-label="Explore a course">
-        <a class="course-still course-still-dsa" href="./course.html?course=dsa">
+      <nav class="course-stills" aria-label="Featured courses" data-featured-tracks>
+        <a class="course-still course-still-dsa" data-featured-track="dsa" href="./course.html?course=dsa">
           <span class="still-visual"><img src="./assets/uc-course-arrays.webp" width="768" height="768" alt="" fetchpriority="high"></span>
           <span class="still-label">DSA</span>
         </a>
-        <a class="course-still course-still-leetcode" href="./course.html?course=leetcode">
+        <a class="course-still course-still-leetcode" data-featured-track="leetcode" href="./course.html?course=leetcode">
           <span class="still-visual"><img src="./assets/uc-course-detective.webp" width="768" height="768" alt=""></span>
           <span class="still-label">LeetCode</span>
         </a>
-        <a class="course-still course-still-interviews" href="./course.html?course=interviews">
+        <a class="course-still course-still-interviews" data-featured-track="interviews" href="./course.html?course=interviews">
           <span class="still-visual"><img src="./assets/uc-buddy-eureka.webp" width="480" height="480" alt=""></span>
           <span class="still-label">Interviews</span>
         </a>
       </nav>
+    </section>
+    <section class="featured-detail" aria-label="Featured course" data-featured-detail data-availability="available">
+      <div class="wrap featured-detail-inner">
+        <div class="featured-detail-title">
+          <p data-featured-status>Available now</p>
+          <h2 data-featured-title>DSA</h2>
+        </div>
+        <p class="featured-detail-description" data-featured-description>Start with static arrays, then explore runtime, lookups, and linear data structures as lessons arrive.</p>
+        <div class="featured-detail-actions">
+          <a class="button button-outline" data-featured-open href="./course.html?course=dsa">Open course</a>
+          <div class="featured-controls" data-featured-controls role="group" aria-label="Browse featured courses" hidden>
+            <button type="button" data-featured-step="-1">Previous</button>
+            <button type="button" data-featured-step="1">Next</button>
+          </div>
+        </div>
+        <p class="sr-only" role="status" data-featured-feedback></p>
+      </div>
     </section>
     <section class="library-content" id="courses" aria-labelledby="courses-title" tabindex="-1">
       <div class="wrap catalog-layout">
@@ -74,16 +93,46 @@
           <h2 id="courses-title">Courses</h2>
           <p>Build the fundamentals, work through practice problems, and learn to explain your approach.</p>
         </div>
-        <div class="course-grid" data-course-catalog></div>
-        <noscript><p>Enable JavaScript to open lessons and view course outlines.</p></noscript>
+        <div class="catalog-stack">
+          <div class="catalog-toolbar" data-catalog-toolbar hidden>
+            <div class="catalog-filters" role="group" aria-label="Filter courses by availability">
+              <button type="button" data-catalog-filter="all" aria-controls="course-list" aria-pressed="true">All courses</button>
+              <button type="button" data-catalog-filter="available" aria-controls="course-list" aria-pressed="false">Available now</button>
+              <button type="button" data-catalog-filter="upcoming" aria-controls="course-list" aria-pressed="false">Coming soon</button>
+            </div>
+            <p class="catalog-filter-status" role="status" data-catalog-status></p>
+          </div>
+          <div class="course-grid" id="course-list" data-course-catalog></div>
+          <noscript><p>Enable JavaScript to browse the course catalog. The featured links above open each course.</p></noscript>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="./"><img class="brand-mark" src="./assets/uc-avatar.webp" width="40" height="40" alt=""><span>Unemployed Code</span></a>
-      <nav aria-label="Footer"><a href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a><a href="https://www.youtube.com/@unemployed-code">Visit YouTube channel</a></nav>
+    <div class="wrap footer-map">
+      <div class="footer-lead">
+        <a class="brand" href="./"><img class="brand-mark" src="./assets/uc-avatar.webp" width="40" height="40" alt=""><span>Unemployed Code</span></a>
+        <a class="footer-top" href="#top">Back to top</a>
+      </div>
+      <nav class="footer-sitemap" aria-label="Footer">
+        <div class="footer-group">
+          <h2>Courses</h2>
+          <ul>
+            <li><a href="#courses">Course catalog</a></li>
+            <li><a href="./course.html?course=dsa">DSA</a></li>
+            <li><a href="./course.html?course=leetcode">LeetCode</a></li>
+            <li><a href="./course.html?course=interviews">Interviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2>Elsewhere</h2>
+          <ul>
+            <li><a href="https://www.youtube.com/@unemployed-code">YouTube</a></li>
+            <li><a href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
   </footer>
 </body>

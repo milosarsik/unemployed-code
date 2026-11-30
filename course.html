@@ -14,24 +14,24 @@
   <link rel="stylesheet" href="./assets/buddy.css?v=light">
   <link rel="stylesheet" href="./assets/buddy-coffee.css">
   <link rel="stylesheet" href="./assets/course-reader.css?v=light">
-  <link rel="stylesheet" href="./assets/navigation.css?v=light">
+  <link rel="stylesheet" href="./assets/navigation.css?v=browse">
   <script defer src="./assets/articles.js"></script>
   <script defer src="./assets/checks.js"></script>
   <script defer src="./assets/array-lab.js"></script>
   <script defer src="./assets/array-trace.js"></script>
-  <script defer src="./assets/site.js"></script>
+  <script defer src="./assets/site.js?v=browse"></script>
   <script defer src="./assets/buddy.js?v=roaming"></script>
 </head>
 <body class="unemployed course-reader">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" id="top">
     <div class="wrap header-inner">
       <a class="brand" href="./"><img class="brand-mark" src="./assets/uc-avatar.webp" width="40" height="40" alt=""><span>Unemployed Code</span></a>
       <nav class="site-nav" aria-label="Main navigation">
         <details class="course-menu">
           <summary><span class="wide-menu-label">Courses</span><span class="compact-menu-label">Menu</span></summary>
           <div class="course-menu-panel">
-            <a href="./#courses">All courses</a>
+            <a href="./#courses">Course catalog</a>
             <a href="./course.html?course=dsa" data-nav-course="dsa">DSA</a>
             <a href="./course.html?course=leetcode" data-nav-course="leetcode">LeetCode</a>
             <a href="./course.html?course=interviews" data-nav-course="interviews">Interviews</a>
@@ -50,9 +50,29 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="brand" href="./"><img class="brand-mark" src="./assets/uc-avatar.webp" width="40" height="40" alt=""><span>Unemployed Code</span></a>
-      <nav aria-label="Footer"><a href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a><a href="https://www.youtube.com/@unemployed-code">Visit YouTube channel</a></nav>
+    <div class="wrap footer-map">
+      <div class="footer-lead">
+        <a class="brand" href="./"><img class="brand-mark" src="./assets/uc-avatar.webp" width="40" height="40" alt=""><span>Unemployed Code</span></a>
+        <a class="footer-top" href="#top">Back to top</a>
+      </div>
+      <nav class="footer-sitemap" aria-label="Footer">
+        <div class="footer-group">
+          <h2>Courses</h2>
+          <ul>
+            <li><a href="./#courses">Course catalog</a></li>
+            <li><a href="./course.html?course=dsa">DSA</a></li>
+            <li><a href="./course.html?course=leetcode">LeetCode</a></li>
+            <li><a href="./course.html?course=interviews">Interviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2>Elsewhere</h2>
+          <ul>
+            <li><a href="https://www.youtube.com/@unemployed-code">YouTube</a></li>
+            <li><a href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a></li>
+          </ul>
+        </div>
+      </nav>
     </div>
   </footer>
 </body>

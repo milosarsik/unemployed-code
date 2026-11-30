@@ -4,9 +4,15 @@
   --library-text: var(--ink);
 }
 
+.library-home > main {
+  display: flow-root;
+}
+
 .library-home .library-masthead {
   position: relative;
   isolation: isolate;
+  margin-block-start: calc(-1 * var(--site-nav-overlay));
+  padding-block-start: var(--site-nav-overlay);
   overflow: clip;
   border-bottom: 1px solid var(--rule);
   background:
