@@ -9,20 +9,34 @@
   <link rel="icon" href="./assets/uc-avatar.webp" type="image/webp">
   <link rel="stylesheet" href="./assets/course-base.css">
   <link rel="stylesheet" href="./assets/unemployed.css">
-  <link rel="stylesheet" href="./assets/buddy.css">
+  <link rel="stylesheet" href="./assets/course-library.css">
+  <link rel="stylesheet" href="./assets/buddy.css?v=roaming">
+  <link rel="stylesheet" href="./assets/buddy-coffee.css">
+  <link rel="stylesheet" href="./assets/navigation.css">
   <script defer src="./assets/articles.js"></script>
   <script defer src="./assets/checks.js"></script>
   <script defer src="./assets/site.js"></script>
-  <script defer src="./assets/buddy.js"></script>
+  <script defer src="./assets/buddy.js?v=roaming"></script>
 </head>
-<body class="unemployed">
+<body class="unemployed library-home">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./"><img class="brand-mark" src="./assets/uc-avatar.webp" width="40" height="40" alt=""><span>Unemployed Code</span></a>
-      <nav class="site-nav" aria-label="Unemployed Code">
-        <a href="./" aria-current="page">Courses</a>
-        <a href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <details class="course-menu">
+          <summary><span class="wide-menu-label">Courses</span><span class="compact-menu-label">Menu</span></summary>
+          <div class="course-menu-panel">
+            <a href="#courses">All courses</a>
+            <a href="./course.html?course=dsa" data-nav-course="dsa">DSA</a>
+            <a href="./course.html?course=leetcode" data-nav-course="leetcode">LeetCode</a>
+            <a href="./course.html?course=interviews" data-nav-course="interviews">Interviews</a>
+            <a class="compact-nav-link" href="https://www.youtube.com/@unemployed-code">YouTube</a>
+            <a class="compact-nav-link" href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a>
+          </div>
+        </details>
+        <a class="site-nav-link" href="https://www.youtube.com/@unemployed-code">YouTube</a>
+        <a class="site-nav-link" href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a>
       </nav>
     </div>
   </header>
@@ -30,20 +44,39 @@
   <main id="main">
     <section class="library-masthead" aria-labelledby="library-title">
       <div class="wrap library-lead">
-        <div>
-          <h1 id="library-title">Unemployed<br><span>Code.</span></h1>
-          <p>Learn data structures with worked examples and interactive practice.</p>
-          <div class="actions"><a class="button button-light" href="./course.html?course=dsa&amp;lesson=arrays">Start Static Arrays</a><a class="channel-link" href="https://www.youtube.com/@unemployed-code">YouTube channel</a></div>
-        </div>
-        <div class="library-art" aria-hidden="true">
-          <img src="./assets/uc-desk.webp" width="800" height="800" alt="" fetchpriority="high">
+        <div class="library-intro">
+          <h1 id="library-title">Unemployed<br><span>Code</span></h1>
+          <p>Learn data structures, practice LeetCode, and get ready for coding interviews.</p>
+          <div class="actions">
+            <a class="button button-light" href="./course.html?course=dsa&amp;lesson=arrays">Start Static Arrays</a>
+            <a class="library-jump" href="#courses">Browse courses<span aria-hidden="true"></span></a>
+          </div>
         </div>
       </div>
+      <nav class="course-stills" aria-label="Explore a course">
+        <a class="course-still course-still-dsa" href="./course.html?course=dsa">
+          <span class="still-visual"><img src="./assets/uc-course-arrays.webp" width="768" height="768" alt="" fetchpriority="high"></span>
+          <span class="still-label">DSA</span>
+        </a>
+        <a class="course-still course-still-leetcode" href="./course.html?course=leetcode">
+          <span class="still-visual"><img src="./assets/uc-course-detective.webp" width="768" height="768" alt=""></span>
+          <span class="still-label">LeetCode</span>
+        </a>
+        <a class="course-still course-still-interviews" href="./course.html?course=interviews">
+          <span class="still-visual"><img src="./assets/uc-buddy-eureka.webp" width="480" height="480" alt=""></span>
+          <span class="still-label">Interviews</span>
+        </a>
+      </nav>
     </section>
-    <section class="wrap library-content" aria-labelledby="courses-title">
-      <h2 class="catalog-heading" id="courses-title">Courses</h2>
-      <div class="course-grid" data-course-catalog></div>
-      <noscript><p>Enable JavaScript to browse the courses.</p></noscript>
+    <section class="library-content" id="courses" aria-labelledby="courses-title" tabindex="-1">
+      <div class="wrap catalog-layout">
+        <div class="catalog-intro">
+          <h2 id="courses-title">Courses</h2>
+          <p>Build the fundamentals, work through practice problems, and learn to explain your approach.</p>
+        </div>
+        <div class="course-grid" data-course-catalog></div>
+        <noscript><p>Enable JavaScript to open lessons and view course outlines.</p></noscript>
+      </div>
     </section>
   </main>
 

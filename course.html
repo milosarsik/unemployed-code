@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#171C25">
+  <meta name="theme-color" content="#F4F0E5">
   <meta name="description" content="A course from Unemployed Code by Milos Arsik.">
   <title>Course · Unemployed Code</title>
   <link rel="icon" href="./assets/uc-avatar.webp" type="image/webp">
@@ -11,22 +11,36 @@
   <link rel="stylesheet" href="./assets/unemployed.css">
   <link rel="stylesheet" href="./assets/array-lab.css">
   <link rel="stylesheet" href="./assets/array-trace.css">
-  <link rel="stylesheet" href="./assets/buddy.css">
+  <link rel="stylesheet" href="./assets/buddy.css?v=roaming">
+  <link rel="stylesheet" href="./assets/buddy-coffee.css">
+  <link rel="stylesheet" href="./assets/course-reader.css">
+  <link rel="stylesheet" href="./assets/navigation.css">
   <script defer src="./assets/articles.js"></script>
   <script defer src="./assets/checks.js"></script>
   <script defer src="./assets/array-lab.js"></script>
   <script defer src="./assets/array-trace.js"></script>
   <script defer src="./assets/site.js"></script>
-  <script defer src="./assets/buddy.js"></script>
+  <script defer src="./assets/buddy.js?v=roaming"></script>
 </head>
-<body class="unemployed">
+<body class="unemployed course-reader">
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="./"><img class="brand-mark" src="./assets/uc-avatar.webp" width="40" height="40" alt=""><span>Unemployed Code</span></a>
-      <nav class="site-nav" aria-label="Unemployed Code">
-        <a href="./">Courses</a>
-        <a href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <details class="course-menu">
+          <summary><span class="wide-menu-label">Courses</span><span class="compact-menu-label">Menu</span></summary>
+          <div class="course-menu-panel">
+            <a href="./#courses">All courses</a>
+            <a href="./course.html?course=dsa" data-nav-course="dsa">DSA</a>
+            <a href="./course.html?course=leetcode" data-nav-course="leetcode">LeetCode</a>
+            <a href="./course.html?course=interviews" data-nav-course="interviews">Interviews</a>
+            <a class="compact-nav-link" href="https://www.youtube.com/@unemployed-code">YouTube</a>
+            <a class="compact-nav-link" href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a>
+          </div>
+        </details>
+        <a class="site-nav-link" href="https://www.youtube.com/@unemployed-code">YouTube</a>
+        <a class="site-nav-link" href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a>
       </nav>
     </div>
   </header>

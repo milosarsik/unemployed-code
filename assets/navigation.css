@@ -1,0 +1,182 @@
+.unemployed .site-header {
+  --nav-background: #0d131e;
+  --nav-divider: #35455a;
+  --nav-cyan: #5bdcf6;
+  --nav-cream: #f4f0e5;
+  position: relative;
+  z-index: 8;
+  border-color: var(--nav-divider);
+  background:
+    repeating-linear-gradient(119deg, transparent 0 5rem, #a7c6ed0c 5rem calc(5rem + 1px)),
+    var(--nav-background);
+  color: var(--nav-cream);
+  color-scheme: dark;
+}
+
+.site-header .header-inner {
+  min-height: 4.6rem;
+}
+
+.unemployed .site-header .brand {
+  gap: .72rem;
+  color: var(--nav-cream);
+  font-size: clamp(.94rem, 1.5vw, 1.12rem);
+  transition: color .18s ease;
+}
+
+.unemployed .site-header .brand-mark {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: .2rem;
+  border-color: #5b7699;
+  transition: border-color .22s ease, transform .22s ease;
+}
+
+.unemployed .site-header .brand:is(:hover, :focus-visible) {
+  color: var(--nav-cyan);
+}
+
+.site-header .brand:is(:hover, :focus-visible) .brand-mark {
+  transform: translateY(-2px);
+  border-color: var(--nav-cyan);
+}
+
+.site-header .site-nav {
+  gap: clamp(.2rem, 1.35vw, 1.15rem);
+}
+
+.course-menu {
+  position: relative;
+}
+
+.site-header .site-nav .site-nav-link,
+.course-menu > summary {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .72rem;
+  padding-inline: .85rem;
+  color: var(--nav-cream);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: .9375rem;
+  list-style: none;
+  text-decoration: none;
+  transition: color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.course-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.course-menu > summary {
+  box-shadow: inset 0 -1px var(--nav-divider);
+  color: var(--nav-cyan);
+}
+
+.course-menu > summary::after {
+  width: .44rem;
+  height: .44rem;
+  margin-block-start: -.17rem;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  content: '';
+  transform: rotate(45deg);
+  transition: transform .22s ease;
+}
+
+.course-menu[open] > summary::after {
+  transform: translateY(.2rem) rotate(225deg);
+}
+
+.site-header .site-nav .site-nav-link:is(:hover, :focus-visible),
+.course-menu > summary:is(:hover, :focus-visible),
+.course-menu[open] > summary {
+  background: #1d2a3d;
+  box-shadow: inset 0 -2px var(--nav-cyan);
+  color: var(--nav-cyan);
+}
+
+.course-menu-panel {
+  position: absolute;
+  inset: calc(100% + .6rem) 0 auto auto;
+  display: grid;
+  width: 14rem;
+  padding: .4rem;
+  border: 1px solid #506681;
+  border-block-start: 2px solid var(--nav-cyan);
+  background: #131d2c;
+  box-shadow: 0 .65rem 1.7rem #050a12a8;
+}
+
+.course-menu:not([open]) > .course-menu-panel {
+  display: none;
+}
+
+.course-menu[open] > .course-menu-panel {
+  animation: menu-enter .2s ease both;
+}
+
+@keyframes menu-enter {
+  from { opacity: 0; translate: 0 -.4rem; }
+  to { opacity: 1; translate: 0; }
+}
+
+.site-header .course-menu-panel a {
+  gap: .72rem;
+  padding-inline: .65rem;
+  color: var(--nav-cream);
+  font-size: .9375rem;
+  text-decoration: none;
+}
+
+.course-menu-panel a + a {
+  border-block-start: 1px solid #304059;
+}
+
+.course-menu-panel a::before {
+  width: .34rem;
+  height: .65rem;
+  background-color: #546985;
+  content: '';
+  transform: skewX(-19deg);
+}
+
+.site-header .course-menu-panel a:is(:hover, :focus-visible, [aria-current]) {
+  background: #21344c;
+  color: var(--nav-cyan);
+}
+
+.course-menu-panel a:is(:hover, :focus-visible, [aria-current])::before {
+  background-color: var(--nav-cyan);
+}
+
+.compact-menu-label,
+.site-header .course-menu-panel .compact-nav-link {
+  display: none;
+}
+
+@media (max-width: 35rem) {
+  .site-header .header-inner {
+    min-height: 4.25rem;
+    gap: .5rem;
+    flex-wrap: nowrap;
+  }
+
+  .wide-menu-label,
+  .site-header .site-nav .site-nav-link {
+    display: none;
+  }
+
+  .compact-menu-label {
+    display: inline;
+  }
+
+  .site-header .course-menu-panel .compact-nav-link {
+    display: inline-flex;
+  }
+
+  .course-menu-panel {
+    width: min(14rem, calc(100vw - 2 * var(--gutter)));
+  }
+}

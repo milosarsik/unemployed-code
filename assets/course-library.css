@@ -1,0 +1,443 @@
+.library-home {
+  --library-night: #111622;
+  --library-cream: #f4f0e5;
+  --library-text: #171c25;
+}
+
+.library-home .library-masthead {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-bottom: 1px solid #293b52;
+  background:
+    radial-gradient(ellipse at 37% 0%, #23304a 0, transparent 48%),
+    repeating-linear-gradient(117deg, transparent 0 9rem, #839cbd16 9rem calc(9rem + 1px)),
+    var(--library-night);
+}
+
+.library-home .library-lead {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-height: clamp(30rem, 45vw, 35.5rem);
+  padding-block: 4.25rem;
+  pointer-events: none;
+}
+
+.library-intro {
+  max-width: 46%;
+}
+
+.library-home .library-intro h1 {
+  color: var(--library-cream);
+  font-size: clamp(3.5rem, 6.85vw, 7rem);
+  line-height: .88;
+  letter-spacing: -.087em;
+}
+
+.library-home .library-intro h1 span {
+  color: var(--blue);
+}
+
+.library-home .library-intro p {
+  max-width: 25rem;
+  margin-block: 1.55rem 1.65rem;
+  color: #c9d3e4;
+  font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+}
+
+.library-home .library-intro .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.2rem;
+}
+
+.library-home .library-intro .button {
+  border-radius: 0;
+  padding-inline: 1.25rem;
+}
+
+.library-home .library-intro a {
+  pointer-events: auto;
+}
+
+.library-jump {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: .5rem;
+  color: var(--library-cream);
+  font-weight: 700;
+  text-decoration-color: #92a4bc;
+  text-underline-offset: .27em;
+}
+
+.library-jump:hover {
+  color: var(--blue);
+  text-decoration-color: currentColor;
+}
+
+.library-jump span {
+  width: .4rem;
+  height: .4rem;
+  margin-block-start: -.2rem;
+  border-inline-end: 1px solid currentColor;
+  border-block-end: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.course-stills {
+  position: absolute;
+  inset: 0 max(.9rem, calc((100vw - 87rem) / 2)) 0 max(46%, calc((100vw - 74rem) / 2 + 31rem));
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.course-still {
+  --pane-accent: #5bdcf6;
+  --pane-glow: #1741a9;
+  --pane-cut: clamp(3rem, 7vw, 6.4rem);
+  position: relative;
+  display: flex;
+  min-width: 0;
+  align-items: end;
+  justify-content: center;
+  padding: 1.1rem .5rem clamp(2.25rem, 5.65vw, 5.2rem);
+  color: var(--library-cream);
+  text-decoration: none;
+}
+
+.course-still-leetcode {
+  --pane-accent: #ffad66;
+  --pane-glow: #6a4351;
+}
+
+.course-still-interviews {
+  --pane-accent: #f28dcc;
+  --pane-glow: #5936a0;
+}
+
+.still-visual {
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc(var(--pane-cut) * -.47);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  clip-path: polygon(var(--pane-cut) 0, 100% 0, calc(100% - var(--pane-cut)) 100%, 0 100%);
+  background:
+    linear-gradient(0deg, #0a111ceb, transparent 38%),
+    linear-gradient(132deg, #dde7ff18, transparent 47%),
+    repeating-linear-gradient(0deg, #e9f3ff10 0 1px, transparent 1px 2rem),
+    radial-gradient(ellipse at 51% 45%, var(--pane-glow), #151b2b 75%);
+  filter: saturate(.68) brightness(.82);
+  transition: filter .34s ease;
+  pointer-events: none;
+}
+
+.still-visual img {
+  width: 91%;
+  max-width: none;
+  height: auto;
+  transform: translateY(-7%);
+  transition: transform .5s cubic-bezier(.2,.58,.23,1);
+}
+
+.course-still-interviews img {
+  width: 85%;
+}
+
+.course-still-dsa .still-visual,
+.course-still:is(:hover, :focus-visible) .still-visual {
+  filter: saturate(1.08) brightness(1.13);
+}
+
+.course-stills:has(.course-still:is(:hover, :focus-visible)) .course-still:not(:is(:hover, :focus-visible)) .still-visual {
+  filter: saturate(.42) brightness(.65);
+}
+
+.course-still:focus-visible {
+  z-index: 1;
+  outline-offset: -.35rem;
+}
+
+.still-label {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+  padding-block: .55rem;
+  border-block-start: 2px solid color-mix(in srgb, var(--pane-accent) 64%, transparent);
+  color: var(--library-cream);
+  font: 700 clamp(.975rem, 1.55vw, 1.44rem)/1 var(--heading);
+  text-shadow: 0 2px .45rem #060811;
+  overflow-wrap: anywhere;
+  transition: border-color .2s ease, color .2s ease;
+}
+
+.course-still:is(:hover, :focus-visible) .still-label {
+  border-color: var(--pane-accent);
+  color: var(--pane-accent);
+}
+
+.library-home .library-content {
+  --rail-neutral: #bfc2c2;
+  --rail-active: #052bcb;
+  --stop: 2.65rem;
+  --rail-gutter: clamp(1.25rem, 3.2vw, 3rem);
+  position: relative;
+  padding-block: clamp(3.25rem, 7.4vw, 6.9rem);
+  background:
+    repeating-linear-gradient(136deg, transparent 0 16rem, #052bcb0d 16rem calc(16rem + 1px)),
+    var(--library-cream);
+  color: var(--library-text);
+  color-scheme: light;
+}
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: minmax(9rem, .32fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.1rem, 5.5vw, 5rem);
+}
+
+.catalog-intro {
+  position: sticky;
+  top: 2rem;
+  padding-block-start: .2rem;
+}
+
+.catalog-intro h2 {
+  font-size: clamp(2.45rem, 5vw, 5rem);
+  line-height: .94;
+  letter-spacing: -.08em;
+}
+
+.catalog-intro p {
+  max-width: 15rem;
+  margin-block-start: 1rem;
+  color: #454f63;
+}
+
+.library-home .course-grid {
+  position: relative;
+  display: grid;
+  gap: .9rem;
+  padding-inline-start: var(--rail-gutter);
+}
+
+.library-home .course-grid::before,
+.library-home .course-grid::after {
+  position: absolute;
+  inset: var(--stop) auto auto .3rem;
+  width: 1px;
+  height: var(--rail-length, calc(100% - 11rem));
+  background: var(--rail-neutral);
+  content: '';
+  pointer-events: none;
+}
+
+.library-home .course-grid::after {
+  z-index: 1;
+  width: 2px;
+  background: var(--rail-active);
+  transform: scaleY(var(--course-scroll, 0));
+  transform-origin: top;
+}
+
+.library-home .course-card {
+  --course-accent: #052bcb;
+  --course-wash: #c5d6f5;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5rem, .38fr);
+  gap: 0 clamp(.2rem, 1.1vw, 1rem);
+  align-items: center;
+  min-height: 11.5rem;
+  padding: clamp(1.2rem, 2.65vw, 2.35rem);
+  border: 1px solid #c8c6bd;
+  background: #faf8f1;
+  color: var(--library-text);
+  text-decoration: none;
+  transition: border-color .22s ease, background-color .22s ease;
+}
+
+.library-home .course-card-leetcode {
+  --course-accent: #834018;
+  --course-wash: #f1dcc4;
+}
+
+.library-home .course-card-interviews {
+  --course-accent: #8d346d;
+  --course-wash: #edd6e6;
+}
+
+.course-card-marker {
+  position: absolute;
+  z-index: 2;
+  inset: calc(var(--stop) - 1px) auto auto calc(-1 * var(--rail-gutter) + .3rem - 1px);
+  width: .58rem;
+  height: .58rem;
+  border: 1px solid #929aa2;
+  border-radius: 50%;
+  background: var(--library-cream);
+  translate: -50% -50%;
+  transition: background-color .2s ease, scale .2s ease;
+}
+
+.library-home .course-card[data-current] .course-card-marker {
+  scale: 1.27;
+  border: 2px solid var(--library-cream);
+  outline: 1px solid var(--rail-active);
+  background: var(--rail-active);
+}
+
+.library-home .course-card:is([data-current], :hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--course-accent) 63%, white);
+  background: #fffdf6;
+}
+
+.library-home .course-card:focus-visible,
+.library-content .catalog-intro a:focus-visible {
+  outline-color: var(--rail-active);
+}
+
+.library-home .course-card-copy {
+  display: block;
+  min-width: 0;
+}
+
+.library-home .course-card-copy h3 {
+  margin-block: .48rem;
+  font-size: clamp(1.9rem, 3.55vw, 3.45rem);
+  line-height: 1;
+  letter-spacing: -.065em;
+}
+
+.library-home .course-card-copy > p {
+  max-width: 46ch;
+  color: #424d60;
+}
+
+.library-home .course-card-copy > .course-card-meta {
+  color: var(--course-accent);
+  font: 600 .8125rem/1.4 var(--mono);
+}
+
+.course-card-action {
+  display: inline-block;
+  margin-block-start: .85rem;
+  color: var(--course-accent);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.course-card-art {
+  display: grid;
+  align-self: stretch;
+  min-width: 0;
+  place-items: center;
+  background: radial-gradient(ellipse closest-side at 50% 56%, var(--course-wash), transparent 100%);
+  pointer-events: none;
+}
+
+.course-card-art img {
+  width: 100%;
+  max-width: 10.5rem;
+  height: auto;
+  transition: transform .4s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .course-still:is(:hover, :focus-visible) img {
+    transform: translateY(-10%) scale(1.08);
+  }
+
+  .course-card:is(:hover, :focus-visible) .course-card-art img {
+    transform: translateY(-4%) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-home .course-grid::after {
+    display: none;
+  }
+}
+
+@media (max-width: 64rem) {
+  .course-stills {
+    inset-inline-start: 46%;
+  }
+
+  .library-home .library-lead {
+    min-height: 29rem;
+  }
+}
+
+@media (max-width: 51rem) {
+  .course-stills {
+    position: relative;
+    inset: auto;
+    width: min(38rem, calc(100% - 2 * var(--gutter)));
+    min-height: clamp(11rem, 44vw, 20rem);
+    margin-inline: auto;
+  }
+
+  .course-still {
+    --pane-cut: clamp(1rem, 4vw, 2.4rem);
+    padding-block-end: clamp(.7rem, 2.4vw, 1.38rem);
+  }
+
+  .library-home .library-lead {
+    min-height: 0;
+    padding-block: clamp(2.75rem, 8vw, 4.3rem) 2rem;
+  }
+
+  .library-intro {
+    max-width: 35rem;
+  }
+
+  .library-home .library-intro h1 {
+    font-size: clamp(3.4rem, 10vw, 5.8rem);
+  }
+
+  .library-home .library-intro p {
+    margin-block: 1.15rem 1.3rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .catalog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.65rem;
+  }
+
+  .catalog-intro {
+    position: static;
+  }
+
+  .catalog-intro p {
+    max-width: 32rem;
+  }
+}
+
+@media (max-width: 27rem) {
+  .course-still {
+    align-items: end;
+  }
+
+  .still-label {
+    font-size: .875rem;
+  }
+
+  .library-home .course-card {
+    grid-template-columns: minmax(0, 1fr) 3.4rem;
+    column-gap: .3rem;
+  }
+
+  .library-home .library-intro h1 {
+    font-size: clamp(2.85rem, 11.5vw, 4.3rem);
+  }
+}

@@ -10,6 +10,7 @@
     {
       slug: 'dsa',
       title: 'DSA',
+      cover: 'uc-course-arrays.webp',
       description: 'Start with static arrays, then explore runtime, lookups, and linear data structures as lessons arrive.',
       outcomes: [
         'Read, write, and shift values in a fixed-size array.',
@@ -34,6 +35,7 @@
     {
       slug: 'leetcode',
       title: 'LeetCode',
+      cover: 'uc-course-detective.webp',
       description: 'Practice common problem-solving patterns, from the first dry run to a JavaScript implementation.',
       outcomes: [
         'Find a pair in one pass by tracking complements.',
@@ -58,6 +60,7 @@
     {
       slug: 'interviews',
       title: 'Interviews',
+      cover: 'uc-buddy-eureka.webp',
       description: 'Practice explaining decisions, reviewing your problem-solving, and running a mock technical interview.',
       outcomes: [
         'Communicate constraints, tradeoffs, and a dry run.',
@@ -174,6 +177,18 @@
     const copy = element('div', 'course-card-copy');
     const sequence = courseLessons(course);
     const meta = element('p', 'course-card-meta');
+    const marker = element('span', 'course-card-marker');
+    marker.setAttribute('aria-hidden', 'true');
+    const art = element('span', 'course-card-art');
+    const image = element('img');
+    image.src = `./assets/${course.cover}`;
+    image.width = 168;
+    image.height = 168;
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    image.alt = '';
+    art.append(image);
+
     function refresh() {
       const complete = completedCount(sequence);
       if (complete) meta.textContent = `${complete} of ${sequence.length} complete`;
@@ -182,11 +197,52 @@
     refresh();
     document.addEventListener('courseprogress', refresh);
     copy.append(
+      meta,
       element('h3', '', course.title),
       element('p', '', course.description),
+      element('span', 'course-card-action', sequence.length ? 'Open course' : 'View syllabus'),
     );
-    card.append(copy, meta);
+    card.append(marker, copy, art);
     return card;
+  }
+
+  function mountCourseCatalog(catalog) {
+    const cards = courses.map(courseCard);
+    catalog.append(...cards);
+    const markers = cards.map((card) => card.querySelector('.course-card-marker'));
+    let current;
+    let frame;
+
+    function update() {
+      frame = undefined;
+      const positions = markers.map((marker) => {
+        const bounds = marker.getBoundingClientRect();
+        return bounds.top + bounds.height / 2;
+      });
+      const last = positions.at(-1);
+      const remainingScroll = Math.max(0, document.documentElement.scrollHeight - Math.ceil(window.scrollY + window.innerHeight));
+      const readingLine = Math.max(window.innerHeight * .62, last - remainingScroll);
+      const length = last - positions[0];
+      const elapsed = Math.min(length, Math.max(0, readingLine - positions[0]));
+      catalog.style.setProperty('--rail-length', `${length}px`);
+      catalog.style.setProperty('--course-scroll', length ? elapsed / length : 0);
+
+      const next = cards[positions.findLastIndex((position) => position <= readingLine)];
+      if (next !== current) {
+        current?.removeAttribute('data-current');
+        next?.setAttribute('data-current', '');
+        current = next;
+      }
+    }
+
+    function scheduleUpdate() {
+      if (frame === undefined) frame = window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', scheduleUpdate, { passive: true });
+    window.addEventListener('resize', scheduleUpdate);
+    window.addEventListener('pageshow', scheduleUpdate);
+    scheduleUpdate();
   }
 
   function courseSidebar(course, activeLesson) {
@@ -472,7 +528,31 @@
   }
 
   const catalog = document.querySelector('[data-course-catalog]');
-  if (catalog) catalog.append(...courses.map(courseCard));
+  if (catalog) mountCourseCatalog(catalog);
   const player = document.querySelector('[data-course]');
   if (player) renderCourse(player);
+
+  const menu = document.querySelector('.course-menu');
+  if (menu) {
+    const course = new URLSearchParams(window.location.search).get('course');
+    for (const item of menu.querySelectorAll('[data-nav-course]')) {
+      if (item.dataset.navCourse === course) item.setAttribute('aria-current', 'true');
+    }
+
+    menu.addEventListener('click', (event) => {
+      if (event.target.closest('a')) menu.open = false;
+    });
+    menu.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (!menu.open || event.key !== 'Escape') return;
+      event.preventDefault();
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    });
+  }
 })();
