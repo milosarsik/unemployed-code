@@ -9,9 +9,11 @@
   <link rel="icon" href="./assets/uc-avatar.webp" type="image/webp">
   <link rel="stylesheet" href="./assets/course-base.css">
   <link rel="stylesheet" href="./assets/unemployed.css">
+  <link rel="stylesheet" href="./assets/buddy.css">
   <script defer src="./assets/articles.js"></script>
   <script defer src="./assets/checks.js"></script>
   <script defer src="./assets/site.js"></script>
+  <script defer src="./assets/buddy.js"></script>
 </head>
 <body class="unemployed">
   <a class="skip" href="#main">Skip to content</a>
@@ -30,33 +32,17 @@
       <div class="wrap library-lead">
         <div>
           <h1 id="library-title">Unemployed<br><span>Code.</span></h1>
-          <p>Learn data structures, work through LeetCode problems, and get comfortable explaining your reasoning out loud.</p>
-          <div class="actions"><a class="button button-light" href="./course.html?course=dsa&amp;lesson=arrays">Start Static Arrays</a><a class="button button-outline" href="https://www.youtube.com/@unemployed-code"><span class="play-icon" aria-hidden="true"></span>YouTube channel</a></div>
+          <p>Learn data structures with worked examples and interactive practice.</p>
+          <div class="actions"><a class="button button-light" href="./course.html?course=dsa&amp;lesson=arrays">Start Static Arrays</a><a class="channel-link" href="https://www.youtube.com/@unemployed-code">YouTube channel</a></div>
         </div>
         <div class="library-art" aria-hidden="true">
           <img src="./assets/uc-desk.webp" width="800" height="800" alt="" fetchpriority="high">
-          <ol class="hero-array">
-            <li><span>0</span><b>10</b></li>
-            <li><span>1</span><b>20</b></li>
-            <li><span>2</span><b>30</b></li>
-            <li><span>3</span><b>40</b></li>
-            <li><span>4</span><b>—</b></li>
-          </ol>
         </div>
       </div>
     </section>
     <section class="wrap library-content" aria-labelledby="courses-title">
-      <div class="catalog-heading">
-        <h2 id="courses-title">Courses</h2>
-        <div class="course-tools" data-course-tools hidden>
-          <label>Find a lesson<input type="search" placeholder="Try static arrays" autocomplete="off"></label>
-        </div>
-      </div>
+      <h2 class="catalog-heading" id="courses-title">Courses</h2>
       <div class="course-grid" data-course-catalog></div>
-      <section data-course-results hidden aria-label="Search results">
-        <p role="status"></p>
-        <ul class="course-overview-list"></ul>
-      </section>
       <noscript><p>Enable JavaScript to browse the courses.</p></noscript>
     </section>
   </main>

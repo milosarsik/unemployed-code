@@ -1,0 +1,164 @@
+.scroll-buddy {
+  --buddy-progress: 0;
+  --buddy-bob: 0px;
+  --buddy-panel: #121720;
+  --buddy-rule: #3b4658;
+  --buddy-cream: #f4f0e5;
+  --buddy-accent: #5bdcf6;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 4;
+  display: flex;
+  min-height: 3.45rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .2rem;
+  padding-inline: var(--gutter, 1rem);
+  border-block-end: 1px solid var(--buddy-rule);
+  background: var(--buddy-panel);
+  color: var(--buddy-cream);
+}
+
+html:has(.scroll-buddy) {
+  scroll-padding-block-start: 3.7rem;
+}
+
+.scroll-buddy-lane {
+  position: relative;
+  flex: 0 0 auto;
+  width: 3.4rem;
+  height: 3.4rem;
+  pointer-events: none;
+}
+
+.scroll-buddy-lane[hidden] {
+  display: none;
+}
+
+.scroll-buddy-sprite {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  translate: 0 var(--buddy-bob);
+}
+
+.scroll-buddy-sprite img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+}
+
+.scroll-buddy[data-pose='coffee'] img[data-buddy-pose='coffee'],
+.scroll-buddy[data-pose='teach'] img[data-buddy-pose='teach'],
+.scroll-buddy[data-pose='eureka'] img[data-buddy-pose='eureka'] {
+  opacity: 1;
+}
+
+.scroll-buddy-toggle {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  padding: .45rem .6rem;
+  border: 1px solid var(--buddy-rule);
+  border-radius: .3rem;
+  background: var(--buddy-panel);
+  color: var(--buddy-cream);
+  font: 700 .825rem/1.2 var(--body, system-ui, sans-serif);
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.scroll-buddy-toggle:hover,
+.scroll-buddy-toggle:focus-visible {
+  border-color: var(--buddy-accent);
+}
+
+.scroll-buddy-toggle:focus-visible {
+  outline: 2px solid var(--buddy-accent);
+  outline-offset: 3px;
+}
+
+.scroll-buddy-state {
+  min-width: 1.45rem;
+  border-inline-start: 1px solid var(--buddy-rule);
+  padding-inline-start: .42rem;
+  color: #b7c2d0;
+  font: 500 .75rem/1.2 var(--mono, monospace);
+  text-align: center;
+}
+
+.scroll-buddy-toggle[aria-pressed='true'] .scroll-buddy-state {
+  color: var(--buddy-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-buddy-sprite {
+    transition: top .16s ease-out, translate .13s ease-out;
+  }
+
+  .scroll-buddy-sprite img {
+    transition: opacity .19s ease-out;
+  }
+}
+
+@media (min-width: 85rem) and (min-height: 30rem) {
+  html:has(.scroll-buddy) {
+    scroll-padding-block-start: 0;
+  }
+
+  .scroll-buddy {
+    --buddy-size: clamp(4.7rem, calc((100vw - 74rem) / 2 - .75rem), 7.25rem);
+    position: fixed;
+    inset: 0 max(.5rem, env(safe-area-inset-right)) 0 auto;
+    display: block;
+    width: var(--buddy-size);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .scroll-buddy-lane {
+    position: absolute;
+    inset: clamp(5rem, 12vh, 7rem) 0 4.25rem;
+    width: 100%;
+    height: auto;
+  }
+
+  .scroll-buddy-lane::before {
+    position: absolute;
+    inset: .5rem auto .5rem 50%;
+    border-inline-start: 1px solid var(--buddy-rule);
+    content: '';
+  }
+
+  .scroll-buddy-sprite {
+    position: absolute;
+    top: calc((100% - var(--buddy-size)) * var(--buddy-progress));
+    width: var(--buddy-size);
+    height: var(--buddy-size);
+    border: 1px solid var(--buddy-rule);
+    border-radius: .4rem;
+    background: radial-gradient(ellipse at 50% 68%, #233650, var(--buddy-panel) 74%);
+    box-shadow: 0 .3rem .85rem #090d1466;
+  }
+
+  .scroll-buddy-toggle {
+    position: absolute;
+    inset: auto 0 max(.75rem, env(safe-area-inset-bottom));
+    width: 100%;
+    padding-inline: .4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-buddy-sprite {
+    top: 0;
+    translate: none;
+  }
+}

@@ -10,7 +10,6 @@
     {
       slug: 'dsa',
       title: 'DSA',
-      symbol: 'A[i]',
       description: 'Start with static arrays, then explore runtime, lookups, and linear data structures as lessons arrive.',
       outcomes: [
         'Read, write, and shift values in a fixed-size array.',
@@ -35,7 +34,6 @@
     {
       slug: 'leetcode',
       title: 'LeetCode',
-      symbol: '2 + 7 = 9',
       description: 'Practice common problem-solving patterns, from the first dry run to a JavaScript implementation.',
       outcomes: [
         'Find a pair in one pass by tracking complements.',
@@ -60,7 +58,6 @@
     {
       slug: 'interviews',
       title: 'Interviews',
-      symbol: '>_',
       description: 'Practice explaining decisions, reviewing your problem-solving, and running a mock technical interview.',
       outcomes: [
         'Communicate constraints, tradeoffs, and a dry run.',
@@ -173,27 +170,22 @@
   }
 
   function courseCard(course) {
-    const card = link('course-card', undefined, courseUrl(course));
-    const art = element('div', `course-card-art ${course.slug}`);
-    art.setAttribute('aria-hidden', 'true');
-    art.append(element('span', '', course.symbol));
+    const card = link(`course-card course-card-${course.slug}`, undefined, courseUrl(course));
     const copy = element('div', 'course-card-copy');
     const sequence = courseLessons(course);
     const meta = element('p', 'course-card-meta');
     function refresh() {
       const complete = completedCount(sequence);
       if (complete) meta.textContent = `${complete} of ${sequence.length} complete`;
-      else meta.textContent = sequence.length ? lessonCount(sequence) : 'Coming soon';
+      else meta.textContent = sequence.length ? lessonCount(sequence) : 'Lessons coming soon';
     }
     refresh();
     document.addEventListener('courseprogress', refresh);
     copy.append(
-      meta,
       element('h3', '', course.title),
       element('p', '', course.description),
-      element('span', 'course-card-action', 'View course'),
     );
-    card.append(art, copy);
+    card.append(copy, meta);
     return card;
   }
 
@@ -208,7 +200,6 @@
     sidebar.append(title);
     const sequence = courseLessons(course);
     if (sequence.length) sidebar.append(progressMeter(sequence));
-    else sidebar.append(element('p', 'course-sidebar-meta', 'Lessons coming soon'));
 
     course.modules.forEach((module, index) => {
       const dropdown = element('details', 'course-module');
@@ -274,24 +265,18 @@
   }
 
   function videoSection(lesson) {
-    const section = element('section', 'video-section');
-    section.append(element('h2', 'video-heading', 'Video walkthrough'));
-    if (/^[\w-]{11}$/.test(lesson.videoId)) {
-      const iframe = element('iframe', 'video-frame');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${lesson.videoId}`;
-      iframe.title = `${lesson.title} video walkthrough`;
-      iframe.loading = 'lazy';
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      iframe.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.allowFullscreen = true;
-      section.append(iframe);
-    } else {
-      const notice = element('div', 'video-placeholder');
-      const play = element('span', 'play-icon');
-      play.setAttribute('aria-hidden', 'true');
-      notice.append(play, element('p', '', 'A walkthrough will appear here when the video is available.'));
-      section.append(notice);
+    if (!/^[\w-]{11}$/.test(lesson.videoId)) {
+      return element('p', 'video-notice', 'Video walkthrough coming soon.');
     }
+    const section = element('section', 'video-section');
+    const iframe = element('iframe', 'video-frame');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${lesson.videoId}`;
+    iframe.title = `${lesson.title} video walkthrough`;
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+    iframe.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    section.append(element('h2', 'video-heading', 'Video walkthrough'), iframe);
     return section;
   }
 
@@ -486,37 +471,8 @@
     }
   }
 
-  function renderCatalog(catalog) {
-    catalog.append(...courses.map(courseCard));
-    const tools = document.querySelector('[data-course-tools]');
-    const input = tools.querySelector('input');
-    const results = document.querySelector('[data-course-results]');
-    const status = results.querySelector('[role="status"]');
-    const list = results.querySelector('ul');
-    const catalogLessons = courses.flatMap((course) => courseLessons(course).map((lesson) => ({ course, lesson })));
-    if (catalogLessons.length) input.placeholder = `Try ${catalogLessons[0].lesson.title}`;
-    input.addEventListener('input', () => {
-      const query = input.value.trim().toLowerCase();
-      catalog.hidden = Boolean(query);
-      results.hidden = !query;
-      if (!query) return;
-      const words = query.split(/\s+/);
-      const matches = catalogLessons.filter(({ course, lesson }) => {
-        const subject = `${course.title} ${lesson.title} ${lesson.description}`.toLowerCase();
-        return words.every((word) => subject.includes(word));
-      });
-      status.textContent = matches.length ? `${matches.length} ${matches.length === 1 ? 'lesson' : 'lessons'} found` : 'No lessons found.';
-      list.replaceChildren(...matches.map(({ course, lesson }) => {
-        const item = element('li');
-        item.append(link('', lesson.title, courseUrl(course, lesson)), element('span', '', course.title));
-        return item;
-      }));
-    });
-    tools.hidden = false;
-  }
-
   const catalog = document.querySelector('[data-course-catalog]');
-  if (catalog) renderCatalog(catalog);
+  if (catalog) catalog.append(...courses.map(courseCard));
   const player = document.querySelector('[data-course]');
   if (player) renderCourse(player);
 })();
