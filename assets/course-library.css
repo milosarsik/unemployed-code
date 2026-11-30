@@ -32,19 +32,14 @@
 }
 
 .library-intro {
-  max-width: 46%;
+  width: min(calc(46% - 1.5rem), 27rem);
 }
 
-.library-home .library-intro h1 {
-  color: var(--library-text);
-  font-size: clamp(3.5rem, 6.85vw, 5.6rem);
-  line-height: .88;
-  letter-spacing: -.087em;
-  overflow-wrap: anywhere;
-}
-
-.library-home .library-intro h1 span {
-  color: var(--blue);
+.library-wordmark {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: .24rem;
 }
 
 .library-home .library-intro p {
@@ -388,11 +383,7 @@
   }
 
   .library-intro {
-    max-width: 35rem;
-  }
-
-  .library-home .library-intro h1 {
-    font-size: clamp(3.4rem, 10vw, 5.8rem);
+    width: min(100%, 27rem);
   }
 
   .library-home .library-intro p {
@@ -427,9 +418,5 @@
   .library-home .course-card {
     grid-template-columns: minmax(0, 1fr) 3.4rem;
     column-gap: .3rem;
-  }
-
-  .library-home .library-intro h1 {
-    font-size: clamp(2.85rem, 11.5vw, 4.3rem);
   }
 }

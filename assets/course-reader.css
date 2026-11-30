@@ -358,6 +358,16 @@
   background: #d8e8f5;
 }
 
+/* The slide deck's syntax hues, darkened for the light code surface. */
+.code-snippet .syntax-keyword { color: #145aa0; }
+.code-snippet .syntax-flow { color: #884684; }
+.code-snippet .syntax-type { color: #067264; }
+.code-snippet .syntax-call { color: #765400; }
+.code-snippet .syntax-name { color: #235d82; }
+.code-snippet .syntax-string { color: #a0472f; }
+.code-snippet .syntax-number { color: #4d692e; }
+.code-snippet .syntax-comment { color: #547044; }
+
 .course-reader :is(.array-trace, .array-lab) {
   max-width: none;
 }

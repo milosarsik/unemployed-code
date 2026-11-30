@@ -50,67 +50,15 @@ html { scroll-padding-block-start: var(--site-nav-overlay); }
   gap: clamp(.7rem, 1.5vw, 1.15rem);
 }
 
-.unemployed .uc-wordmark {
-  --wordmark-blue: var(--blue);
-  align-self: center;
-  color: var(--ink);
+.uc-wordmark > img {
+  display: block;
+  width: clamp(7.8rem, 12vw, 9.85rem);
+  height: auto;
+  border-radius: .24rem;
 }
 
-.uc-wordmark-glyphs { display: none; }
-
-.unemployed .uc-wordmark:is(:hover, :focus-visible) {
-  --wordmark-blue: #254cdd;
-  color: var(--blue-dark);
-}
-
-@supports (mask-image: url('uc-wordmark.webp')) or (-webkit-mask-image: url('uc-wordmark.webp')) {
-  .uc-wordmark-text { display: none; }
-
-  .uc-wordmark-glyphs {
-    display: block;
-    width: clamp(7.8rem, 12vw, 9.85rem);
-    aspect-ratio: 841 / 305;
-    background:
-      linear-gradient(var(--wordmark-blue), var(--wordmark-blue)) left bottom / 61% 56% no-repeat,
-      currentColor;
-    -webkit-mask: url('uc-wordmark.webp') center / contain no-repeat;
-    mask: url('uc-wordmark.webp') center / contain no-repeat;
-  }
-
-  .site-header .uc-wordmark-glyphs {
-    display: grid;
-    justify-items: center;
-    gap: .17rem;
-    width: clamp(6.25rem, 9vw, 7.2rem);
-    aspect-ratio: auto;
-    background: none;
-    -webkit-mask: none;
-    mask: none;
-  }
-
-  /* Align the two lines from the approved mask and leave the cursor outside the crop. */
-  .site-header .uc-wordmark-glyphs::before {
-    width: 100%;
-    aspect-ratio: 841 / 110;
-    background: currentColor;
-    -webkit-mask: url('uc-wordmark.webp') left top / 100% auto no-repeat;
-    mask: url('uc-wordmark.webp') left top / 100% auto no-repeat;
-    content: '';
-  }
-
-  .site-header .uc-wordmark-glyphs::after {
-    width: calc(100% * 500 / 841);
-    aspect-ratio: 500 / 160;
-    background: var(--wordmark-blue);
-    -webkit-mask: url('uc-wordmark.webp') left bottom / 168.2% auto no-repeat;
-    mask: url('uc-wordmark.webp') left bottom / 168.2% auto no-repeat;
-    content: '';
-  }
-}
-
-@media (forced-colors: active) {
-  .uc-wordmark-text { display: block; }
-  .unemployed .uc-wordmark-glyphs { display: none; }
+.site-header .uc-wordmark > img {
+  width: clamp(7rem, 9vw, 8.5rem);
 }
 
 .course-menu {
@@ -331,12 +279,6 @@ body:has(.site-directory[open]) { overflow: hidden; }
   .unemployed .site-header .site-nav-actions > .site-nav-link { display: none; }
 
   .compact-nav-links { display: grid; border-block-start: 1px solid var(--nav-divider); }
-
-  .site-header .uc-wordmark-text {
-    max-width: 8rem;
-    text-align: center;
-    white-space: normal;
-  }
 }
 
 @media (max-width: 22rem) {

@@ -308,6 +308,7 @@
     pre.tabIndex = 0;
     pre.setAttribute('aria-label', `${language} example`);
     const code = element('code', '', text);
+    if (language.toLowerCase() === 'python') window.highlightPython?.(code);
     pre.append(code);
     copy.addEventListener('click', async () => {
       try {
