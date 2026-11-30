@@ -49,7 +49,11 @@
   }
 
   .course-still-dsa .course-scene > img {
-    clip-path: polygon(0 36.6%, 37% 36.6%, 37% 21.5%, 62.3% 21.5%, 62.3% 36.6%, 100% 36.6%, 100% 100%, 0 100%);
+    /* Follow the transparent gap between the green cube and the juggler's hair. */
+    clip-path: polygon(
+      0 36.6%, 34% 36.6%, 34% 32%, 36.8% 27.25%, 36.8% 21.5%,
+      62.3% 21.5%, 62.3% 36.6%, 100% 36.6%, 100% 100%, 0 100%
+    );
     transform-origin: center 93%;
     animation: course-juggler-sway 2.8s ease-in-out infinite;
   }
@@ -64,7 +68,7 @@
     --cube-catch: 7%;
     --cube-turn: -16deg;
     --cube-delay: -2.05s;
-    clip-path: inset(16.5% 62.8% 68% 22%);
+    clip-path: polygon(22% 16.5%, 36.8% 16.5%, 36.8% 27.25%, 34% 32%, 22% 32%);
     transform-origin: 30% 24%;
   }
 

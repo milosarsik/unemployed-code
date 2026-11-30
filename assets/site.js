@@ -400,13 +400,15 @@
     return nav;
   }
 
-  function lessonCheck(check) {
-    const block = element('section', 'lesson-check');
+  function lessonQuestion(check, index) {
+    const block = element('div', 'lesson-question');
+    const question = element('p', '', check.question);
+    question.id = `lesson-question-${index + 1}`;
     const feedback = element('p');
     feedback.setAttribute('role', 'status');
     const options = element('div', 'lesson-options');
     options.setAttribute('role', 'group');
-    options.setAttribute('aria-label', 'Answer options');
+    options.setAttribute('aria-labelledby', question.id);
     const choices = check.options.map((label, index) => {
       const button = element('button', '', label);
       button.type = 'button';
@@ -424,7 +426,17 @@
       return button;
     });
     options.append(...choices);
-    block.append(element('h2', '', 'Knowledge check'), element('p', '', check.question), options, feedback);
+    block.append(question, options, feedback);
+    return block;
+  }
+
+  function lessonCheck(checks) {
+    const block = element('section', 'lesson-check');
+    block.id = 'knowledge-check';
+    const heading = element('h2', '', 'Knowledge check');
+    heading.id = 'knowledge-check-title';
+    block.setAttribute('aria-labelledby', heading.id);
+    block.append(heading, ...checks.map(lessonQuestion));
     return block;
   }
 
@@ -449,6 +461,72 @@
     return toolbar;
   }
 
+  function lessonContents(sections, checks) {
+    const nav = element('nav', 'lesson-contents');
+    const heading = element('h2', '', 'On this page');
+    heading.id = 'lesson-contents-title';
+    nav.setAttribute('aria-labelledby', heading.id);
+    const items = [...sections];
+    if (checks.length) items.push({ id: 'knowledge-check', heading: 'Knowledge check' });
+    const list = element('ul');
+    for (const { id, heading: title } of items) {
+      const item = element('li');
+      item.append(link('', title, `#${id}`));
+      list.append(item);
+    }
+    nav.append(heading, list);
+    return nav;
+  }
+
+  function lessonTable({ caption, headings, rows }) {
+    const table = element('table', 'lesson-table');
+    const header = element('tr');
+    for (const label of headings) {
+      const cell = element('th', '', label);
+      cell.scope = 'col';
+      header.append(cell);
+    }
+    const head = element('thead');
+    head.append(header);
+    const body = element('tbody');
+    for (const [label, ...values] of rows) {
+      const row = element('tr');
+      const cell = element('th', '', label);
+      cell.scope = 'row';
+      row.append(cell, ...values.map((value) => element('td', '', value)));
+      body.append(row);
+    }
+    table.append(element('caption', '', caption), head, body);
+    return table;
+  }
+
+  function renderLessonSection(section) {
+    const block = element('section', 'post-section');
+    if (section.id) block.id = section.id;
+    block.append(element('h2', '', section.heading));
+    for (const paragraph of section.paragraphs || []) {
+      block.append(element('p', '', paragraph));
+    }
+    for (const [tag, items] of [['ul', section.list], ['ol', section.orderedList]]) {
+      if (!items?.length) continue;
+      const list = element(tag);
+      list.append(...items.map((item) => element('li', '', item)));
+      block.append(list);
+    }
+    if (section.table) block.append(lessonTable(section.table));
+    if (section.code) block.append(codeSnippet(section.code, section.language));
+    if (section.practice?.length) {
+      const practice = element('div', 'lesson-practice');
+      for (const { prompt, answer } of section.practice) {
+        const item = element('details');
+        item.append(element('summary', '', prompt), element('p', '', answer));
+        practice.append(item);
+      }
+      block.append(practice);
+    }
+    return block;
+  }
+
   function renderLesson(course, lesson, sequence) {
     const content = element('article', 'course-content');
     const header = element('header', 'course-intro');
@@ -465,36 +543,29 @@
     }
 
     const body = element('div', 'course-lesson-body');
+    const quiz = window.lessonChecks?.[lesson.slug];
+    const checks = Array.isArray(quiz) ? quiz : quiz ? [quiz] : [];
+    const chapters = lesson.sections.filter((section) => section.id);
+    if (chapters.length > 1) body.append(lessonContents(chapters, checks));
     body.append(videoSection(lesson));
     for (const section of lesson.sections) {
-      const block = element('section', 'post-section');
-      block.append(element('h2', '', section.heading));
-      for (const paragraph of section.paragraphs || []) {
-        block.append(element('p', '', paragraph));
-      }
-      if (section.list) {
-        const list = element('ul');
-        list.append(...section.list.map((item) => element('li', '', item)));
-        block.append(list);
-      }
-      if (section.code) block.append(codeSnippet(section.code, section.language));
-      body.append(block);
+      body.append(renderLessonSection(section));
       if (section.arrayTrace) {
         const trace = element('section');
         trace.id = 'insert-walkthrough';
+        trace.tabIndex = -1;
         trace.dataset.arrayTrace = '';
         body.append(trace);
       }
+      if (section.arrayLab) {
+        const lab = element('section');
+        lab.id = 'array-lab';
+        lab.tabIndex = -1;
+        lab.dataset.arrayLab = '';
+        body.append(lab);
+      }
     }
-    if (lesson.slug === 'arrays') {
-      const arrayLab = element('section');
-      arrayLab.id = 'array-lab';
-      arrayLab.tabIndex = -1;
-      arrayLab.dataset.arrayLab = '';
-      body.append(arrayLab);
-    }
-    const check = window.lessonChecks?.[lesson.slug];
-    if (check) body.append(lessonCheck(check));
+    if (checks.length) body.append(lessonCheck(checks));
     body.append(completionButton(lesson));
     content.append(header, body, sequenceNavigation(course, sequence, index));
     return content;

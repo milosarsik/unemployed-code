@@ -3,7 +3,7 @@
   --reader-sticky-top: calc(var(--reader-nav-overlap) + 1.25rem);
 }
 
-.course-reader :is(#main, #course-syllabus, #insert-walkthrough, #array-lab) {
+.course-reader :is(#main, #course-syllabus, #insert-walkthrough, #array-lab, #knowledge-check, .post-section[id]) {
   scroll-margin-block-start: 1.25rem;
 }
 
@@ -199,8 +199,47 @@
   padding: clamp(1.4rem, 4vw, 2.75rem) var(--reader-inset) 0;
 }
 
-.course-reader .course-lesson-body > :is(.post-section, .video-section, .video-notice, .lesson-check, [data-array-lab], [data-array-trace]) {
+.course-reader .course-lesson-body > :is(.post-section, .lesson-contents, .video-section, .video-notice, .lesson-check, [data-array-lab], [data-array-trace]) {
   max-width: var(--reader-measure);
+}
+
+.lesson-contents {
+  margin-block-end: 1.3rem;
+  padding: clamp(.85rem, 2.5vw, 1.4rem);
+  border: 1px solid var(--rule);
+  border-block-start: 2px solid var(--blue);
+  background: var(--white);
+}
+
+.lesson-contents h2 {
+  margin-block-end: .45rem;
+  font-size: 1.25rem;
+}
+
+.lesson-contents ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson-contents a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: .3rem;
+  border-block-end: 1px solid var(--rule);
+  color: var(--blue-dark);
+  font-size: .94rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.lesson-contents a:is(:hover, :focus-visible) {
+  color: var(--blue);
+  text-decoration: underline;
 }
 
 .unemployed.course-reader .post-section h2 {
@@ -208,29 +247,92 @@
   font-size: clamp(1.7rem, 3.65vw, 2.45rem);
 }
 
-.unemployed.course-reader .post-section :is(p, ul) {
+.unemployed.course-reader .post-section :is(p, ul, ol) {
   color: var(--ink);
   line-height: 1.68;
+}
+
+.course-reader .post-section > ol {
+  margin-block: .75rem;
+  padding-inline-start: 1.45rem;
 }
 
 .course-reader .post-section li::marker {
   color: var(--blue);
 }
 
-.unemployed.course-reader .post-section + .post-section {
+.unemployed.course-reader .post-section ~ .post-section {
   position: relative;
   margin-block-start: clamp(1.6rem, 4vw, 2.7rem);
   padding-block-start: clamp(1.25rem, 3.25vw, 2.15rem);
-  border-color: var(--rule);
+  border-block-start: 1px solid var(--rule);
 }
 
-.course-reader .post-section + .post-section::before {
+.course-reader .post-section ~ .post-section::before {
   position: absolute;
   inset: -2px auto auto 0;
   width: 2.2rem;
   height: 3px;
   background: repeating-linear-gradient(135deg, var(--blue) 0 2px, transparent 2px 4px);
   content: '';
+}
+
+.lesson-table {
+  width: 100%;
+  margin-block: 1.2rem;
+  border-collapse: collapse;
+  background: var(--white);
+  color: var(--ink);
+  font-size: .9375rem;
+  line-height: 1.45;
+  text-align: start;
+}
+
+.lesson-table caption {
+  padding-block-end: .45rem;
+  font-weight: 700;
+  text-align: start;
+}
+
+.lesson-table :is(th, td) {
+  padding: .65rem clamp(.45rem, 1.6vw, .85rem);
+  border: 1px solid var(--rule);
+  overflow-wrap: anywhere;
+  text-align: start;
+  vertical-align: top;
+}
+
+.lesson-table thead {
+  background: var(--ice);
+  color: var(--blue-dark);
+}
+
+.lesson-practice {
+  display: grid;
+  gap: .55rem;
+  margin-block-start: 1rem;
+}
+
+.lesson-practice details {
+  border: 1px solid var(--rule);
+  background: var(--white);
+}
+
+.lesson-practice summary {
+  min-height: 44px;
+  padding: .65rem .8rem;
+  color: var(--blue-dark);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.lesson-practice summary:is(:hover, :focus-visible),
+.lesson-practice details[open] summary {
+  background: var(--ice);
+}
+
+.lesson-practice details p {
+  padding-inline: .8rem;
 }
 
 .course-reader .video-notice {
@@ -263,6 +365,17 @@
 .course-reader .lesson-check {
   border-top-color: var(--blue);
   background: var(--white);
+}
+
+.lesson-question + .lesson-question {
+  margin-block-start: 1.25rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.lesson-check .lesson-question > p:first-child {
+  color: var(--ink);
+  font-weight: 650;
 }
 
 .course-reader .lesson-options button {
@@ -324,6 +437,10 @@
 
   .course-reader .course-lesson-body {
     padding-inline: 0;
+  }
+
+  .lesson-contents ul {
+    column-gap: .7rem;
   }
 
   .course-reader .lesson-pagination {
