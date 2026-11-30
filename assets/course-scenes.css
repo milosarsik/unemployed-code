@@ -1,0 +1,160 @@
+.course-scene {
+  position: relative;
+  display: block;
+  width: 91%;
+  transform: translateY(-7%);
+}
+
+.course-scene > img {
+  width: 100%;
+  height: auto;
+}
+
+.course-still-dsa .course-scene {
+  --scene-sprite: url('./uc-course-arrays.webp');
+}
+
+.course-still-leetcode .course-scene {
+  --scene-sprite: url('./uc-course-detective.webp');
+}
+
+.course-still-interviews .course-scene {
+  --scene-sprite: url('./uc-buddy-eureka.webp');
+  width: 85%;
+}
+
+.scene-prop,
+.scene-lens-glint {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .course-scene {
+    transition: transform .5s cubic-bezier(.2, .58, .23, 1);
+  }
+
+  .course-still:is(:hover, :focus-visible, [aria-current]) .course-scene {
+    transform: translateY(-10%) scale(1.08);
+  }
+
+  .scene-prop,
+  .scene-lens-glint {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .scene-prop {
+    background: var(--scene-sprite) center / 100% 100% no-repeat;
+  }
+
+  .course-still-dsa .course-scene > img {
+    clip-path: polygon(0 36.6%, 37% 36.6%, 37% 21.5%, 62.3% 21.5%, 62.3% 36.6%, 100% 36.6%, 100% 100%, 0 100%);
+    transform-origin: center 93%;
+    animation: course-juggler-sway 2.8s ease-in-out infinite;
+  }
+
+  .course-still-dsa .scene-prop {
+    animation: course-cube-toss 3.2s ease-in-out var(--cube-delay, 0s) infinite;
+  }
+
+  .scene-cube-green {
+    --cube-arc: -4%;
+    --cube-dip: -1%;
+    --cube-catch: 7%;
+    --cube-turn: -16deg;
+    --cube-delay: -2.05s;
+    clip-path: inset(16.5% 62.8% 68% 22%);
+    transform-origin: 30% 24%;
+  }
+
+  .scene-cube-gold {
+    --cube-arc: 5%;
+    --cube-dip: -7%;
+    --cube-catch: 4%;
+    --cube-turn: 16deg;
+    --cube-delay: -1s;
+    clip-path: inset(4% 42% 80.5% 42%);
+    transform-origin: 50% 12%;
+  }
+
+  .scene-cube-red {
+    --cube-arc: 4%;
+    --cube-dip: 1%;
+    --cube-catch: 5%;
+    --cube-turn: 14deg;
+    clip-path: inset(21% 21.8% 63.35% 62.45%);
+    transform-origin: 70% 29%;
+  }
+
+  /* Leave the beetle's feet at the laptop edge and move its body above the bezel. */
+  .course-still-leetcode .course-scene > img {
+    clip-path: polygon(0 0, 70% 0, 70% 42.25%, 100% 42.25%, 100% 100%, 0 100%);
+  }
+
+  .scene-bug {
+    clip-path: inset(31% 12% 57.75% 70%);
+    animation: course-beetle-scamper 5.2s ease-in-out infinite;
+  }
+
+  .scene-lens-glint {
+    clip-path: polygon(58.8% 33%, 60.1% 30%, 62.5% 28%, 66.4% 28%, 66.4% 31%, 64.6% 34.4%, 62.6% 36.4%, 58.8% 36.4%);
+    opacity: .74;
+    transition: opacity .25s ease;
+  }
+
+  .course-still-leetcode:is(:hover, :focus-visible) .scene-lens-glint {
+    opacity: 1;
+  }
+
+  .scene-lens-glint::after {
+    position: absolute;
+    inset: 23% auto auto 54%;
+    width: 4.5%;
+    height: 19%;
+    background: linear-gradient(90deg, transparent, #fff 47%, transparent);
+    content: '';
+    animation: course-lens-sweep 5.2s ease-in-out infinite;
+  }
+
+  .course-still-interviews .course-scene > img {
+    clip-path: polygon(0 0, 58% 0, 58% 25.25%, 65.6% 25.25%, 65.6% 27.1%, 100% 27.1%, 100% 100%, 0 100%);
+  }
+
+  .scene-bulb {
+    clip-path: polygon(58% 4%, 78% 4%, 78% 27.1%, 65.6% 27.1%, 65.6% 25.25%, 58% 25.25%);
+    transform-origin: 67.5% 21%;
+    animation: course-bulb-spark 4.4s ease-in-out -1.25s infinite;
+  }
+}
+
+@keyframes course-juggler-sway {
+  0%, 100% { transform: rotate(-1.15deg); }
+  50% { transform: rotate(1.15deg); }
+}
+
+@keyframes course-cube-toss {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  28% { transform: translate(var(--cube-arc), -7%) rotate(var(--cube-turn)); }
+  58% { transform: translate(var(--cube-dip), 1.5%) rotate(calc(var(--cube-turn) * -.6)); }
+  76% { transform: translate(var(--cube-dip), var(--cube-catch)) rotate(calc(var(--cube-turn) * -.32)); }
+}
+
+@keyframes course-beetle-scamper {
+  0%, 22%, 57%, 100% { transform: translateX(0); }
+  13%, 48% { transform: translateX(1.5%); }
+  19%, 54% { transform: translateX(-.7%); }
+}
+
+@keyframes course-lens-sweep {
+  0%, 27% { transform: translateX(-30%) skewX(-27deg); opacity: 0; }
+  32% { opacity: .87; }
+  45%, 100% { transform: translateX(340%) skewX(-27deg); opacity: 0; }
+}
+
+@keyframes course-bulb-spark {
+  0%, 24%, 100% { transform: translateY(0) scale(1); filter: brightness(1); }
+  37%, 64% { transform: translateY(-4%) scale(1.1); filter: brightness(1.24) saturate(1.26); }
+  45%, 53% { transform: translateY(-3%) scale(1.03); filter: brightness(1.04); }
+  78% { transform: translateY(-.5%) scale(1.02); filter: brightness(1.08); }
+}

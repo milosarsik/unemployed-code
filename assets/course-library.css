@@ -146,18 +146,6 @@
   pointer-events: none;
 }
 
-.still-visual img {
-  width: 91%;
-  max-width: none;
-  height: auto;
-  transform: translateY(-7%);
-  transition: transform .5s cubic-bezier(.2,.58,.23,1);
-}
-
-.course-still-interviews img {
-  width: 85%;
-}
-
 .course-still-dsa .still-visual,
 .course-still:is(:hover, :focus-visible) .still-visual {
   filter: saturate(1.12);
@@ -359,10 +347,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .course-still:is(:hover, :focus-visible) img {
-    transform: translateY(-10%) scale(1.08);
-  }
-
   .course-card:is(:hover, :focus-visible) .course-card-art img {
     transform: translateY(-4%) scale(1.04);
   }

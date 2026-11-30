@@ -1,0 +1,36 @@
+.unemployed > main:has(> .course-ambient[data-ambient-ready]) {
+  isolation: isolate;
+}
+
+.course-ambient {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.course-ambient[data-ambient-ready] {
+  visibility: visible;
+  background:
+    radial-gradient(ellipse at 0% 43%, #a5c8ef4d, transparent 37%),
+    radial-gradient(ellipse at 100% 73%, #b5d4f052, transparent 37%);
+}
+
+.library-home > main:has(> .course-ambient[data-ambient-ready]) .library-masthead {
+  background-color: color-mix(in srgb, var(--library-paper) 26%, transparent);
+}
+
+.library-home > main:has(> .course-ambient[data-ambient-ready]) .library-content {
+  background-color: transparent;
+}
+
+@media (forced-colors: active), print {
+  .course-ambient[data-ambient-ready] {
+    visibility: hidden;
+  }
+}

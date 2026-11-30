@@ -154,12 +154,6 @@
   display: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .course-still[aria-current] .still-visual img {
-    transform: translateY(-10%) scale(1.08);
-  }
-}
-
 @media (max-width: 60rem) {
   .featured-detail-inner {
     grid-template-columns: minmax(7.5rem, .55fr) minmax(0, 1.6fr);

@@ -9,16 +9,16 @@
   <link rel="icon" href="./assets/uc-avatar.webp" type="image/webp">
   <link rel="stylesheet" href="./assets/course-base.css?v=light">
   <link rel="stylesheet" href="./assets/unemployed.css?v=light">
-  <link rel="stylesheet" href="./assets/course-library.css?v=hero-fit">
-  <link rel="stylesheet" href="./assets/library-explore.css">
-  <link rel="stylesheet" href="./assets/buddy.css?v=mascot-menu-bounds">
-  <link rel="stylesheet" href="./assets/buddy-coffee.css">
+  <link rel="stylesheet" href="./assets/course-library.css?v=animated-panels">
+  <link rel="stylesheet" href="./assets/library-explore.css?v=animated-panels">
+  <link rel="stylesheet" href="./assets/course-scenes.css">
   <link rel="stylesheet" href="./assets/navigation.css?v=centered-menu">
+  <link rel="stylesheet" href="./assets/course-ambient.css">
   <script defer src="./assets/articles.js"></script>
   <script defer src="./assets/checks.js"></script>
   <script defer src="./assets/site.js?v=centered-menu"></script>
   <script defer src="./assets/library-explore.js"></script>
-  <script defer src="./assets/buddy.js?v=mascot-menu-bounds"></script>
+  <script defer src="./assets/course-ambient.js"></script>
 </head>
 <body class="unemployed library-home" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -63,6 +63,7 @@
   </header>
 
   <main id="main">
+    <canvas class="course-ambient" data-course-ambient aria-hidden="true"></canvas>
     <section class="library-masthead" aria-labelledby="library-title">
       <div class="wrap library-lead">
         <div class="library-intro">
@@ -76,15 +77,33 @@
       </div>
       <nav class="course-stills" aria-label="Featured courses" data-featured-tracks>
         <a class="course-still course-still-dsa" data-featured-track="dsa" href="./course.html?course=dsa">
-          <span class="still-visual"><img src="./assets/uc-course-arrays.webp" width="768" height="768" alt="" fetchpriority="high"></span>
+          <span class="still-visual">
+            <span class="course-scene">
+              <img src="./assets/uc-course-arrays.webp" width="768" height="768" alt="" fetchpriority="high">
+              <span class="scene-prop scene-cube-green" aria-hidden="true"></span>
+              <span class="scene-prop scene-cube-gold" aria-hidden="true"></span>
+              <span class="scene-prop scene-cube-red" aria-hidden="true"></span>
+            </span>
+          </span>
           <span class="still-label">DSA</span>
         </a>
         <a class="course-still course-still-leetcode" data-featured-track="leetcode" href="./course.html?course=leetcode">
-          <span class="still-visual"><img src="./assets/uc-course-detective.webp" width="768" height="768" alt=""></span>
+          <span class="still-visual">
+            <span class="course-scene">
+              <img src="./assets/uc-course-detective.webp" width="768" height="768" alt="">
+              <span class="scene-prop scene-bug" aria-hidden="true"></span>
+              <span class="scene-lens-glint" aria-hidden="true"></span>
+            </span>
+          </span>
           <span class="still-label">LeetCode</span>
         </a>
         <a class="course-still course-still-interviews" data-featured-track="interviews" href="./course.html?course=interviews">
-          <span class="still-visual"><img src="./assets/uc-buddy-eureka.webp" width="480" height="480" alt=""></span>
+          <span class="still-visual">
+            <span class="course-scene">
+              <img src="./assets/uc-buddy-eureka.webp" width="480" height="480" alt="">
+              <span class="scene-prop scene-bulb" aria-hidden="true"></span>
+            </span>
+          </span>
           <span class="still-label">Interviews</span>
         </a>
       </nav>
