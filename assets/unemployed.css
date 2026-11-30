@@ -792,3 +792,14 @@
 [data-course-results] .course-overview-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; min-height: 46px; gap: .3rem 1rem; padding: .22rem .7rem; border-bottom: 1px solid var(--rule); }
 [data-course-results] .course-overview-list a { color: var(--blue); padding-block: .5rem; }
 [data-course-results] .course-overview-list span { color: var(--muted); font-size: .875rem; }
+
+.course-lesson-upcoming {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: .18rem .6rem;
+  color: var(--muted);
+}
+.course-lesson-upcoming:hover { background: transparent; color: var(--muted); }
+.course-lesson-upcoming small { color: var(--ue-gold); font-size: .75rem; white-space: nowrap; }

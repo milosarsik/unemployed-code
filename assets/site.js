@@ -1,39 +1,60 @@
 (() => {
   'use strict';
 
-  const lessons = new Map(window.articles.map((lesson) => [lesson.slug, lesson]));
+  const publishedSlugs = new Set(['arrays']);
+  const publishedLessons = new Map(window.articles
+    .filter((lesson) => publishedSlugs.has(lesson.slug))
+    .map((lesson) => [lesson.slug, lesson]));
 
   const courses = [
     {
       slug: 'dsa',
       title: 'DSA',
       symbol: 'A[i]',
-      description: 'Build a foundation in runtime, arrays, lookups, and linear data structures with hands-on examples.',
+      description: 'Start with static arrays, then explore runtime, lookups, and linear data structures as lessons arrive.',
       outcomes: [
-        'Use array indices and a sliding window to reuse work.',
+        'Read, write, and shift values in a fixed-size array.',
         'Recognize when a hash map can replace a repeated scan.',
         'Use a stack to resolve work in reverse order.',
       ],
       modules: [
-        { title: 'Foundations', lessons: ['big-o', 'arrays'] },
-        { title: 'Lookup and traversal', lessons: ['hash-maps', 'two-pointers'] },
-        { title: 'Linear structures', lessons: ['stacks', 'queues'] },
+        { title: 'Foundations', lessons: [
+          { slug: 'arrays', title: 'Static Arrays' },
+          { slug: 'big-o', title: 'Big-O from the work you do' },
+        ] },
+        { title: 'Lookup and traversal', lessons: [
+          { slug: 'hash-maps', title: 'Hash maps and frequency counts' },
+          { slug: 'two-pointers', title: 'Two pointers on sorted arrays' },
+        ] },
+        { title: 'Linear structures', lessons: [
+          { slug: 'stacks', title: 'Stacks and unfinished work' },
+          { slug: 'queues', title: 'Queues and first-in, first-out order' },
+        ] },
       ],
     },
     {
       slug: 'leetcode',
       title: 'LeetCode',
       symbol: '2 + 7 = 9',
-      description: 'Solve six problems and practice the patterns behind them, from the first dry run to a JavaScript implementation.',
+      description: 'Practice common problem-solving patterns, from the first dry run to a JavaScript implementation.',
       outcomes: [
         'Find a pair in one pass by tracking complements.',
         'Track a running minimum while scanning prices.',
         'Use a stack to match nested brackets in order.',
       ],
       modules: [
-        { title: 'Arrays and hashing', lessons: ['two-sum', 'best-time-to-buy-and-sell-stock', '3sum'] },
-        { title: 'Stacks', lessons: ['valid-parentheses', 'min-stack'] },
-        { title: 'Search', lessons: ['binary-search'] },
+        { title: 'Arrays and hashing', lessons: [
+          { slug: 'two-sum', title: 'Two Sum' },
+          { slug: 'best-time-to-buy-and-sell-stock', title: 'Best Time to Buy and Sell Stock' },
+          { slug: '3sum', title: '3Sum' },
+        ] },
+        { title: 'Stacks', lessons: [
+          { slug: 'valid-parentheses', title: 'Valid Parentheses' },
+          { slug: 'min-stack', title: 'Min Stack' },
+        ] },
+        { title: 'Search', lessons: [
+          { slug: 'binary-search', title: 'Binary Search' },
+        ] },
       ],
     },
     {
@@ -47,22 +68,33 @@
         'Run a mock interview with a timed prompt and a debrief.',
       ],
       modules: [
-        { title: 'Before writing code', lessons: ['clarify-the-problem', 'think-out-loud'] },
-        { title: 'During the interview', lessons: ['communicating-tradeoffs', 'debugging-and-testing'] },
-        { title: 'Practice and review', lessons: ['practice-with-intent', 'mock-interview'] },
+        { title: 'Before writing code', lessons: [
+          { slug: 'clarify-the-problem', title: 'Clarify the problem before coding' },
+          { slug: 'think-out-loud', title: 'How to think out loud' },
+        ] },
+        { title: 'During the interview', lessons: [
+          { slug: 'communicating-tradeoffs', title: 'Explain an algorithm’s tradeoffs' },
+          { slug: 'debugging-and-testing', title: 'Test and debug your solution aloud' },
+        ] },
+        { title: 'Practice and review', lessons: [
+          { slug: 'practice-with-intent', title: 'Practice one interview skill at a time' },
+          { slug: 'mock-interview', title: 'Run a mock coding interview' },
+        ] },
       ],
     },
   ];
 
+  const syllabus = new Map(courses.map((course) => [course.slug, course.modules.flatMap((module) => module.lessons)]));
+  const syllabusSlugs = new Set([...syllabus.values()].flat().map((lesson) => lesson.slug));
   const progressKey = 'unemployed-code.progress.v1';
   let progress = loadProgress();
 
   function loadProgress() {
     try {
       const saved = JSON.parse(localStorage.getItem(progressKey));
-      const completed = Array.isArray(saved?.completed) ? saved.completed.filter((slug) => lessons.has(slug)) : [];
+      const completed = Array.isArray(saved?.completed) ? saved.completed.filter((slug) => syllabusSlugs.has(slug)) : [];
       const last = Object.fromEntries(courses.map((course) => {
-        const lastLesson = courseLessons(course).find((lesson) => lesson.slug === saved?.last?.[course.slug]);
+        const lastLesson = syllabus.get(course.slug).find((lesson) => lesson.slug === saved?.last?.[course.slug]);
         return [course.slug, lastLesson?.slug];
       }));
       return { completed: new Set(completed), last };
@@ -133,11 +165,11 @@
   }
 
   function courseLessons(course) {
-    return course.modules.flatMap((module) => module.lessons.map((slug) => lessons.get(slug)));
+    return syllabus.get(course.slug).map((lesson) => publishedLessons.get(lesson.slug)).filter(Boolean);
   }
 
   function lessonCount(sequence) {
-    return `${sequence.length} lessons`;
+    return `${sequence.length} ${sequence.length === 1 ? 'lesson' : 'lessons'} available`;
   }
 
   function courseCard(course) {
@@ -150,7 +182,8 @@
     const meta = element('p', 'course-card-meta');
     function refresh() {
       const complete = completedCount(sequence);
-      meta.textContent = complete ? `${complete}/${sequence.length} lessons complete` : lessonCount(sequence);
+      if (complete) meta.textContent = `${complete} of ${sequence.length} complete`;
+      else meta.textContent = sequence.length ? lessonCount(sequence) : 'Coming soon';
     }
     refresh();
     document.addEventListener('courseprogress', refresh);
@@ -172,17 +205,27 @@
     const courseHome = link('', course.title, courseUrl(course));
     if (!activeLesson) courseHome.setAttribute('aria-current', 'page');
     title.append(courseHome);
-    sidebar.append(title, progressMeter(courseLessons(course)));
+    sidebar.append(title);
+    const sequence = courseLessons(course);
+    if (sequence.length) sidebar.append(progressMeter(sequence));
+    else sidebar.append(element('p', 'course-sidebar-meta', 'Lessons coming soon'));
 
     course.modules.forEach((module, index) => {
       const dropdown = element('details', 'course-module');
-      dropdown.open = activeLesson ? module.lessons.includes(activeLesson.slug) : index === 0;
+      dropdown.open = activeLesson ? module.lessons.some((lesson) => lesson.slug === activeLesson.slug) : index === 0;
       dropdown.append(element('summary', '', module.title));
 
       const list = element('ol');
-      for (const slug of module.lessons) {
-        const lesson = lessons.get(slug);
+      for (const planned of module.lessons) {
+        const lesson = publishedLessons.get(planned.slug);
         const item = element('li');
+        if (!lesson) {
+          const upcoming = element('span', 'course-lesson-link course-lesson-upcoming');
+          upcoming.append(element('span', '', planned.title), element('small', '', 'Coming soon'));
+          item.append(upcoming);
+          list.append(item);
+          continue;
+        }
         const lessonLink = link('course-lesson-link', lesson.title, courseUrl(course, lesson));
         if (activeLesson === lesson) lessonLink.setAttribute('aria-current', 'page');
         function refresh() {
@@ -202,14 +245,14 @@
     return sidebar;
   }
 
-  function codeSnippet(text) {
+  function codeSnippet(text, language = 'JavaScript') {
     const block = element('div', 'code-snippet');
     const bar = element('div', 'code-head');
     const copy = element('button', '', 'Copy code');
     copy.type = 'button';
     const pre = element('pre');
     pre.tabIndex = 0;
-    pre.setAttribute('aria-label', 'JavaScript example');
+    pre.setAttribute('aria-label', `${language} example`);
     const code = element('code', '', text);
     pre.append(code);
     copy.addEventListener('click', async () => {
@@ -225,7 +268,7 @@
         copy.textContent = 'Code selected';
       }
     });
-    bar.append(element('span', '', 'JavaScript'), copy);
+    bar.append(element('span', '', language), copy);
     block.append(bar, pre);
     return block;
   }
@@ -257,20 +300,29 @@
     const header = element('header', 'course-intro');
     const body = element('section', 'course-lesson-body post-section');
     const totalMinutes = sequence.reduce((total, lesson) => total + lesson.minutes, 0);
-    const start = link('button button-light', '', courseUrl(course, sequence[0]));
-    function refresh() {
-      const count = completedCount(sequence);
-      start.textContent = count === sequence.length ? 'Review course' : progress.last[course.slug] || count ? 'Continue course' : 'Start course';
-      start.href = courseUrl(course, resumeLesson(course, sequence));
-    }
-    refresh();
-    document.addEventListener('courseprogress', refresh);
     header.append(
-      element('p', 'eyebrow', `${lessonCount(sequence)} · ${totalMinutes} min reading`),
+      element('p', 'eyebrow', sequence.length ? `${lessonCount(sequence)} · ${totalMinutes} min reading` : 'Lessons coming soon'),
       element('h1', '', course.title),
       element('p', '', course.description),
-      start,
     );
+    if (sequence.length) {
+      const start = link('button button-light', '', courseUrl(course, sequence[0]));
+      function refresh() {
+        const count = completedCount(sequence);
+        const next = resumeLesson(course, sequence);
+        if (sequence.length === 1) {
+          start.textContent = count ? 'Review lesson' : `Open ${next.title}`;
+        } else if (count === sequence.length) {
+          start.textContent = 'Review course';
+        } else {
+          start.textContent = progress.last[course.slug] || count ? 'Continue course' : 'Start course';
+        }
+        start.href = courseUrl(course, next);
+      }
+      refresh();
+      document.addEventListener('courseprogress', refresh);
+      header.append(start);
+    }
     const outcomes = element('ul');
     outcomes.append(...course.outcomes.map((outcome) => element('li', '', outcome)));
     body.append(element('h2', '', 'What you’ll learn'), outcomes);
@@ -374,8 +426,13 @@
         list.append(...section.list.map((item) => element('li', '', item)));
         block.append(list);
       }
-      if (section.code) block.append(codeSnippet(section.code));
+      if (section.code) block.append(codeSnippet(section.code, section.language));
       body.append(block);
+    }
+    if (lesson.slug === 'arrays') {
+      const arrayLab = element('section');
+      arrayLab.dataset.arrayLab = '';
+      body.append(arrayLab);
     }
     const check = window.lessonChecks?.[lesson.slug];
     if (check) body.append(lessonCheck(check));
@@ -392,10 +449,12 @@
     const lesson = sequence.find((entry) => entry.slug === lessonSlug);
 
     if (!course || (lessonSlug && !lesson)) {
-      document.title = 'Course unavailable · Unemployed Code';
+      const upcoming = course && syllabus.get(course.slug).find((entry) => entry.slug === lessonSlug);
+      const heading = upcoming ? `${upcoming.title} is coming soon` : course ? 'Lesson unavailable' : 'Course unavailable';
+      document.title = `${heading} · Unemployed Code`;
       const missing = element('div', 'wrap missing-post');
       missing.append(
-        element('h1', '', course ? 'Lesson unavailable' : 'Course unavailable'),
+        element('h1', '', heading),
         link('back-link', course ? `Open ${course.title}` : 'View all courses', course ? courseUrl(course) : './'),
       );
       main.append(missing);
@@ -412,6 +471,7 @@
     const wrap = element('div', 'wrap course-shell');
     wrap.append(courseSidebar(course, lesson), lesson ? renderLesson(course, lesson, sequence) : courseOverview(course, sequence));
     main.append(wrap);
+    if (lesson?.slug === 'arrays') window.mountArrayLab?.();
   }
 
   function renderCatalog(catalog) {
@@ -422,6 +482,7 @@
     const status = results.querySelector('[role="status"]');
     const list = results.querySelector('ul');
     const catalogLessons = courses.flatMap((course) => courseLessons(course).map((lesson) => ({ course, lesson })));
+    if (catalogLessons.length) input.placeholder = `Try ${catalogLessons[0].lesson.title}`;
     input.addEventListener('input', () => {
       const query = input.value.trim().toLowerCase();
       catalog.hidden = Boolean(query);

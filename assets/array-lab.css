@@ -1,0 +1,195 @@
+.array-lab {
+  --lab-paper: #101d30;
+  --lab-line: #49647c;
+  --lab-text: #eef6ff;
+  --lab-muted: #b7c8db;
+  --lab-ice: #9cecf9;
+  --lab-gold: #ffd68a;
+  margin-block: 1.6rem 2.3rem;
+  padding: clamp(.9rem, 2.75vw, 1.6rem);
+  border: 1px solid var(--lab-line);
+  border-radius: .85rem;
+  background: radial-gradient(ellipse at 85% 0%, #1c3554, transparent 68%), var(--lab-paper);
+  color: var(--lab-text);
+}
+
+.array-lab-heading h2 {
+  margin-bottom: .4rem;
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+}
+
+.array-lab-heading p {
+  color: var(--lab-muted);
+  font-size: .98rem;
+}
+
+.array-lab-cells {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(.23rem, 1vw, .65rem);
+  margin-block: 1.15rem;
+}
+
+.array-lab-cell {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  min-height: clamp(3.7rem, 8vw, 5.75rem);
+  gap: .08rem;
+  padding: .3rem .14rem;
+  border: 1px solid var(--lab-line);
+  border-radius: .5rem;
+  background: #0c1829;
+  box-shadow: inset 0 -.18rem #050e1c80;
+  color: var(--lab-text);
+  font-family: var(--mono, ui-monospace, monospace);
+  line-height: 1.25;
+}
+
+.array-lab-cell:hover,
+.array-lab-cell[aria-pressed='true'] {
+  border-color: var(--lab-ice);
+  background: #15384a;
+}
+
+.array-lab-index {
+  color: var(--lab-muted);
+  font-size: .8rem;
+}
+
+.array-lab-value {
+  max-width: 100%;
+  font-size: clamp(1rem, 3.4vw, 1.65rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.array-lab-cell[data-operation='read'] {
+  border-color: var(--lab-ice);
+  background: #205166;
+}
+
+.array-lab-cell[data-operation='write'] {
+  border-color: var(--lab-gold);
+  background: #453522;
+  color: var(--lab-gold);
+}
+
+.array-lab-controls {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, 1fr) minmax(6.3rem, 1.25fr) auto;
+  align-items: end;
+  gap: .65rem;
+}
+
+.array-lab-controls label {
+  display: grid;
+  min-width: 0;
+  gap: .3rem;
+  color: var(--lab-muted);
+  font-size: .925rem;
+  font-weight: 650;
+}
+
+.array-lab-controls input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .45rem .65rem;
+  border: 1px solid var(--lab-line);
+  border-radius: .44rem;
+  background: #0c1829;
+  color: var(--lab-text);
+  font: 600 1rem/1.2 var(--mono, ui-monospace, monospace);
+}
+
+.array-lab-controls input[aria-invalid='true'] {
+  border-color: var(--lab-gold);
+}
+
+.array-lab-actions {
+  display: flex;
+  gap: .45rem;
+}
+
+.array-lab-actions button {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding-inline: .8rem;
+  border: 1px solid var(--lab-ice);
+  border-radius: .44rem;
+  background: var(--lab-ice);
+  color: #102433;
+  font-size: .9rem;
+  font-weight: 750;
+}
+
+.array-lab-actions button[value='write'] {
+  border-color: var(--lab-gold);
+  background: transparent;
+  color: var(--lab-gold);
+}
+
+.array-lab-actions button:hover {
+  background: #c0f5fe;
+}
+
+.array-lab-actions button[value='write']:hover {
+  background: #453522;
+}
+
+.array-lab-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem .65rem;
+  margin-top: .8rem;
+  padding: .63rem .7rem;
+  border: 1px solid #354f67;
+  border-radius: .5rem;
+  background: #0d1a2b;
+}
+
+.array-lab-feedback p {
+  flex: 1 1 14rem;
+  color: var(--lab-muted);
+  font-size: .925rem;
+  overflow-wrap: anywhere;
+}
+
+.array-lab-feedback[data-state='read'] p {
+  color: var(--lab-ice);
+}
+
+.array-lab-feedback[data-state='write'] p,
+.array-lab-feedback[data-state='invalid'] p {
+  color: var(--lab-gold);
+}
+
+.array-lab-feedback[data-state='invalid'] {
+  border-color: #987845;
+}
+
+.array-lab-boundary {
+  min-height: 44px;
+  padding: .35rem .1rem;
+  border: 0;
+  background: transparent;
+  color: var(--lab-ice);
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 36rem) {
+  .array-lab-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .array-lab-actions {
+    grid-column: 1 / -1;
+  }
+}
