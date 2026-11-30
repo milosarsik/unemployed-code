@@ -32,29 +32,42 @@
   align-items: stretch;
 }
 
-.unemployed .site-header .brand {
-  gap: .72rem;
+.unemployed .uc-wordmark {
+  --wordmark-blue: var(--blue);
   align-self: center;
-  color: var(--nav-ink);
-  font-size: clamp(.94rem, 1.5vw, 1.12rem);
-  transition: color .18s ease;
+  color: var(--ink);
 }
 
-.unemployed .site-header .brand-mark {
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: .2rem;
-  border-color: #8898ae;
-  transition: border-color .22s ease, transform .22s ease;
+.uc-wordmark-glyphs {
+  display: none;
 }
 
-.unemployed .site-header .brand:is(:hover, :focus-visible) {
-  color: var(--nav-accent);
+.unemployed .uc-wordmark:is(:hover, :focus-visible) {
+  --wordmark-blue: #254cdd;
+  color: var(--blue-dark);
 }
 
-.site-header .brand:is(:hover, :focus-visible) .brand-mark {
-  transform: translateY(-2px);
-  border-color: var(--nav-accent);
+@supports (mask-image: url('uc-wordmark.webp')) or (-webkit-mask-image: url('uc-wordmark.webp')) {
+  .uc-wordmark-text {
+    display: none;
+  }
+
+  .uc-wordmark-glyphs {
+    display: block;
+    width: clamp(7.8rem, 12vw, 9.85rem);
+    aspect-ratio: 841 / 305;
+    background:
+      linear-gradient(var(--wordmark-blue), var(--wordmark-blue)) left bottom / 61% 56% no-repeat,
+      currentColor;
+    -webkit-mask: url('uc-wordmark.webp') center / contain no-repeat;
+    mask: url('uc-wordmark.webp') center / contain no-repeat;
+    transition: background-color .2s ease;
+  }
+}
+
+@media (forced-colors: active) {
+  .uc-wordmark-text { display: block; }
+  .uc-wordmark-glyphs { display: none; }
 }
 
 .site-header .site-nav {
