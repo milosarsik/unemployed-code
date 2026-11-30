@@ -13,35 +13,51 @@
   <link rel="stylesheet" href="./assets/library-explore.css">
   <link rel="stylesheet" href="./assets/buddy.css?v=light">
   <link rel="stylesheet" href="./assets/buddy-coffee.css">
-  <link rel="stylesheet" href="./assets/navigation.css?v=wordmark">
+  <link rel="stylesheet" href="./assets/navigation.css?v=centered-menu">
   <script defer src="./assets/articles.js"></script>
   <script defer src="./assets/checks.js"></script>
-  <script defer src="./assets/site.js?v=browse"></script>
+  <script defer src="./assets/site.js?v=centered-menu"></script>
   <script defer src="./assets/library-explore.js"></script>
   <script defer src="./assets/buddy.js?v=roaming"></script>
 </head>
-<body class="unemployed library-home">
+<body class="unemployed library-home" id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand uc-wordmark" href="./" aria-label="Unemployed Code home">
-        <span class="uc-wordmark-text" aria-hidden="true">Unemployed Code</span>
-        <span class="uc-wordmark-glyphs" aria-hidden="true"></span>
-      </a>
       <nav class="site-nav" aria-label="Main navigation">
         <details class="course-menu">
-          <summary><span class="wide-menu-label">Courses</span><span class="compact-menu-label">Menu</span></summary>
+          <summary>Courses</summary>
           <div class="course-menu-panel">
-            <a href="#courses">Course catalog</a>
-            <a href="./course.html?course=dsa" data-nav-course="dsa">DSA</a>
-            <a href="./course.html?course=leetcode" data-nav-course="leetcode">LeetCode</a>
-            <a href="./course.html?course=interviews" data-nav-course="interviews">Interviews</a>
-            <a class="compact-nav-link" href="https://www.youtube.com/@unemployed-code">YouTube</a>
-            <a class="compact-nav-link" href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a>
+            <a class="course-menu-track" href="./course.html?course=dsa" data-nav-course="dsa">
+              <img src="./assets/uc-course-arrays.webp" width="44" height="44" alt="" loading="lazy" decoding="async">
+              <span><strong>DSA</strong><small>Data structures and algorithms</small></span>
+            </a>
+            <a class="course-menu-track" href="./course.html?course=leetcode" data-nav-course="leetcode">
+              <img src="./assets/uc-course-detective.webp" width="44" height="44" alt="" loading="lazy" decoding="async">
+              <span><strong>LeetCode</strong><small>Coding problem practice</small></span>
+            </a>
+            <a class="course-menu-track" href="./course.html?course=interviews" data-nav-course="interviews">
+              <img src="./assets/uc-buddy-eureka.webp" width="44" height="44" alt="" loading="lazy" decoding="async">
+              <span><strong>Interviews</strong><small>Technical interview prep</small></span>
+            </a>
+            <a class="course-menu-catalog" href="#courses">View course catalog <span aria-hidden="true">→</span></a>
+            <div class="compact-nav-links">
+              <a href="https://www.youtube.com/@unemployed-code">YouTube</a>
+              <a href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a>
+            </div>
           </div>
         </details>
-        <a class="site-nav-link" href="https://www.youtube.com/@unemployed-code">YouTube</a>
-        <a class="site-nav-link" href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a>
+        <a class="brand uc-wordmark" href="./" aria-label="Unemployed Code home">
+          <span class="uc-wordmark-text" aria-hidden="true">Unemployed Code</span>
+          <span class="uc-wordmark-glyphs" aria-hidden="true"></span>
+        </a>
+        <div class="site-nav-actions">
+          <a class="site-nav-link" href="https://www.youtube.com/@unemployed-code">YouTube</a>
+          <a class="site-nav-link" href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a>
+          <button class="directory-trigger" type="button" data-directory-open aria-haspopup="dialog" aria-controls="site-directory" hidden>
+            <span class="directory-icon" aria-hidden="true"></span>Menu
+          </button>
+        </div>
       </nav>
     </div>
   </header>
@@ -141,5 +157,27 @@
       </nav>
     </div>
   </footer>
+  <dialog class="site-directory" id="site-directory" aria-labelledby="directory-title">
+    <div class="directory-sheet">
+      <div class="directory-heading">
+        <h2 id="directory-title">Unemployed Code</h2>
+        <form method="dialog"><button class="directory-close" type="submit" autofocus>Close</button></form>
+      </div>
+      <nav class="directory-links" aria-label="Site menu">
+        <details open>
+          <summary>Courses</summary>
+          <a href="./course.html?course=dsa" data-nav-course="dsa">DSA</a>
+          <a href="./course.html?course=leetcode" data-nav-course="leetcode">LeetCode</a>
+          <a href="./course.html?course=interviews" data-nav-course="interviews">Interviews</a>
+          <a href="#courses">View course catalog</a>
+        </details>
+        <details>
+          <summary>Elsewhere</summary>
+          <a href="https://www.youtube.com/@unemployed-code">YouTube</a>
+          <a href="https://milos-arsik-portfolio.vercel.app/">Portfolio</a>
+        </details>
+      </nav>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -552,11 +552,21 @@
   if (player) renderCourse(player);
 
   const menu = document.querySelector('.course-menu');
+  const activeCourse = new URLSearchParams(window.location.search).get('course');
+  for (const item of document.querySelectorAll('[data-nav-course]')) {
+    if (item.dataset.navCourse === activeCourse) item.setAttribute('aria-current', 'true');
+  }
+
   if (menu) {
-    const course = new URLSearchParams(window.location.search).get('course');
-    for (const item of menu.querySelectorAll('[data-nav-course]')) {
-      if (item.dataset.navCourse === course) item.setAttribute('aria-current', 'true');
-    }
+    const summary = menu.querySelector('summary');
+    summary.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+      event.preventDefault();
+      menu.open = true;
+      const destinations = [...menu.querySelectorAll('a')].filter((link) => link.getClientRects().length);
+      const destination = event.key === 'ArrowDown' ? destinations[0] : destinations.at(-1);
+      destination?.focus();
+    });
 
     menu.addEventListener('click', (event) => {
       if (event.target.closest('a')) menu.open = false;
@@ -571,7 +581,21 @@
       if (!menu.open || event.key !== 'Escape') return;
       event.preventDefault();
       menu.open = false;
-      menu.querySelector('summary').focus();
+      summary.focus();
+    });
+  }
+
+  const directory = document.querySelector('.site-directory');
+  const directoryTrigger = document.querySelector('[data-directory-open]');
+  if (directoryTrigger && typeof directory?.showModal === 'function') {
+    directoryTrigger.hidden = false;
+    directoryTrigger.closest('.site-header').setAttribute('data-directory-ready', '');
+    directoryTrigger.addEventListener('click', () => {
+      if (menu) menu.open = false;
+      directory.showModal();
+    });
+    directory.addEventListener('click', (event) => {
+      if (event.target === directory || event.target.closest('a[href]')) directory.close();
     });
   }
 })();
