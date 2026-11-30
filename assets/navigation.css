@@ -1,16 +1,15 @@
 .unemployed .site-header {
-  --nav-background: #0d131e;
-  --nav-divider: #35455a;
-  --nav-cyan: #5bdcf6;
-  --nav-cream: #f4f0e5;
+  --nav-background: var(--white);
+  --nav-divider: var(--rule);
+  --nav-accent: var(--blue);
+  --nav-ink: var(--ink);
   position: relative;
   z-index: 8;
   border-color: var(--nav-divider);
   background:
-    repeating-linear-gradient(119deg, transparent 0 5rem, #a7c6ed0c 5rem calc(5rem + 1px)),
+    repeating-linear-gradient(119deg, transparent 0 5rem, #052bcb0b 5rem calc(5rem + 1px)),
     var(--nav-background);
-  color: var(--nav-cream);
-  color-scheme: dark;
+  color: var(--nav-ink);
 }
 
 .site-header .header-inner {
@@ -19,7 +18,7 @@
 
 .unemployed .site-header .brand {
   gap: .72rem;
-  color: var(--nav-cream);
+  color: var(--nav-ink);
   font-size: clamp(.94rem, 1.5vw, 1.12rem);
   transition: color .18s ease;
 }
@@ -28,17 +27,17 @@
   width: 2.35rem;
   height: 2.35rem;
   border-radius: .2rem;
-  border-color: #5b7699;
+  border-color: #8898ae;
   transition: border-color .22s ease, transform .22s ease;
 }
 
 .unemployed .site-header .brand:is(:hover, :focus-visible) {
-  color: var(--nav-cyan);
+  color: var(--nav-accent);
 }
 
 .site-header .brand:is(:hover, :focus-visible) .brand-mark {
   transform: translateY(-2px);
-  border-color: var(--nav-cyan);
+  border-color: var(--nav-accent);
 }
 
 .site-header .site-nav {
@@ -56,7 +55,7 @@
   align-items: center;
   gap: .72rem;
   padding-inline: .85rem;
-  color: var(--nav-cream);
+  color: var(--nav-ink);
   cursor: pointer;
   font-weight: 700;
   font-size: .9375rem;
@@ -71,7 +70,7 @@
 
 .course-menu > summary {
   box-shadow: inset 0 -1px var(--nav-divider);
-  color: var(--nav-cyan);
+  color: var(--nav-accent);
 }
 
 .course-menu > summary::after {
@@ -92,9 +91,9 @@
 .site-header .site-nav .site-nav-link:is(:hover, :focus-visible),
 .course-menu > summary:is(:hover, :focus-visible),
 .course-menu[open] > summary {
-  background: #1d2a3d;
-  box-shadow: inset 0 -2px var(--nav-cyan);
-  color: var(--nav-cyan);
+  background: #e9edf8;
+  box-shadow: inset 0 -2px var(--nav-accent);
+  color: var(--nav-accent);
 }
 
 .course-menu-panel {
@@ -103,10 +102,10 @@
   display: grid;
   width: 14rem;
   padding: .4rem;
-  border: 1px solid #506681;
-  border-block-start: 2px solid var(--nav-cyan);
-  background: #131d2c;
-  box-shadow: 0 .65rem 1.7rem #050a12a8;
+  border: 1px solid #aeb9c9;
+  border-block-start: 2px solid var(--nav-accent);
+  background: #fffdf7;
+  box-shadow: 0 .65rem 1.7rem #24344b23;
 }
 
 .course-menu:not([open]) > .course-menu-panel {
@@ -125,30 +124,30 @@
 .site-header .course-menu-panel a {
   gap: .72rem;
   padding-inline: .65rem;
-  color: var(--nav-cream);
+  color: var(--nav-ink);
   font-size: .9375rem;
   text-decoration: none;
 }
 
 .course-menu-panel a + a {
-  border-block-start: 1px solid #304059;
+  border-block-start: 1px solid #dee1e6;
 }
 
 .course-menu-panel a::before {
   width: .34rem;
   height: .65rem;
-  background-color: #546985;
+  background-color: #6c7d99;
   content: '';
   transform: skewX(-19deg);
 }
 
 .site-header .course-menu-panel a:is(:hover, :focus-visible, [aria-current]) {
-  background: #21344c;
-  color: var(--nav-cyan);
+  background: #eaf0fa;
+  color: var(--nav-accent);
 }
 
 .course-menu-panel a:is(:hover, :focus-visible, [aria-current])::before {
-  background-color: var(--nav-cyan);
+  background-color: var(--nav-accent);
 }
 
 .compact-menu-label,

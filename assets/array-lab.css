@@ -1,16 +1,14 @@
 .array-lab {
-  --lab-paper: #1d2430;
-  --lab-line: #566378;
-  --lab-text: #F4F0E5;
-  --lab-muted: #bec2cd;
-  --lab-ice: #5BDCF6;
-  --lab-gold: #FFAD66;
+  --lab-control-line: #818b9e;
+  --lab-warning: #7d4227;
+  --lab-warning-surface: #faeee3;
   margin-block: 1.6rem 2.3rem;
   padding: clamp(.9rem, 2.75vw, 1.6rem);
-  border: 1px solid var(--lab-line);
-  border-radius: .85rem;
-  background: radial-gradient(ellipse at 85% 0%, #233a78, transparent 68%), var(--lab-paper);
-  color: var(--lab-text);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--blue);
+  border-radius: .24rem;
+  background: var(--white);
+  color: var(--ink);
 }
 
 .array-lab-heading h2 {
@@ -19,7 +17,7 @@
 }
 
 .array-lab-heading p {
-  color: var(--lab-muted);
+  color: var(--muted);
   font-size: .98rem;
 }
 
@@ -38,23 +36,22 @@
   min-height: clamp(3.7rem, 8vw, 5.75rem);
   gap: .08rem;
   padding: .3rem .14rem;
-  border: 1px solid var(--lab-line);
-  border-radius: .5rem;
-  background: #171C25;
-  box-shadow: inset 0 -.18rem #050e1c80;
-  color: var(--lab-text);
+  border: 1px solid var(--lab-control-line);
+  border-radius: .22rem;
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--mono, ui-monospace, monospace);
   line-height: 1.25;
 }
 
 .array-lab-cell:hover,
 .array-lab-cell[aria-pressed='true'] {
-  border-color: var(--lab-ice);
-  background: #15384a;
+  border-color: var(--blue);
+  background: var(--ice);
 }
 
 .array-lab-index {
-  color: var(--lab-muted);
+  color: var(--muted);
   font-size: .8rem;
 }
 
@@ -66,14 +63,15 @@
 }
 
 .array-lab-cell[data-operation='read'] {
-  border-color: var(--lab-ice);
-  background: #205166;
+  border-color: var(--blue);
+  background: var(--ice);
+  color: var(--blue-dark);
 }
 
 .array-lab-cell[data-operation='write'] {
-  border-color: var(--lab-gold);
-  background: #453522;
-  color: var(--lab-gold);
+  border-color: var(--lab-warning);
+  background: var(--lab-warning-surface);
+  color: var(--lab-warning);
 }
 
 .array-lab-controls {
@@ -87,7 +85,7 @@
   display: grid;
   min-width: 0;
   gap: .3rem;
-  color: var(--lab-muted);
+  color: var(--muted);
   font-size: .925rem;
   font-weight: 650;
 }
@@ -97,15 +95,15 @@
   min-width: 0;
   min-height: 44px;
   padding: .45rem .65rem;
-  border: 1px solid var(--lab-line);
-  border-radius: .44rem;
-  background: #171C25;
-  color: var(--lab-text);
+  border: 1px solid var(--lab-control-line);
+  border-radius: .22rem;
+  background: #fffdf8;
+  color: var(--ink);
   font: 600 1rem/1.2 var(--mono, ui-monospace, monospace);
 }
 
 .array-lab-controls input[aria-invalid='true'] {
-  border-color: var(--lab-gold);
+  border-color: var(--lab-warning);
 }
 
 .array-lab-actions {
@@ -117,26 +115,27 @@
   flex: 1 1 auto;
   min-height: 44px;
   padding-inline: .8rem;
-  border: 1px solid var(--lab-ice);
-  border-radius: .44rem;
-  background: var(--lab-ice);
-  color: #102433;
+  border: 1px solid var(--blue);
+  border-radius: .22rem;
+  background: var(--blue);
+  color: #fff;
   font-size: .9rem;
   font-weight: 750;
 }
 
 .array-lab-actions button[value='write'] {
-  border-color: var(--lab-gold);
-  background: transparent;
-  color: var(--lab-gold);
+  border-color: var(--lab-control-line);
+  background: var(--white);
+  color: var(--ink);
 }
 
 .array-lab-actions button:hover {
-  background: #c0f5fe;
+  background: var(--blue-dark);
 }
 
 .array-lab-actions button[value='write']:hover {
-  background: #453522;
+  border-color: var(--blue);
+  background: var(--ice);
 }
 
 .array-lab-feedback {
@@ -147,29 +146,30 @@
   gap: .25rem .65rem;
   margin-top: .8rem;
   padding: .63rem .7rem;
-  border: 1px solid #354f67;
-  border-radius: .5rem;
-  background: #0d1a2b;
+  border: 1px solid var(--rule);
+  border-radius: .22rem;
+  background: var(--paper);
 }
 
 .array-lab-feedback p {
   flex: 1 1 14rem;
-  color: var(--lab-muted);
+  color: var(--muted);
   font-size: .925rem;
   overflow-wrap: anywhere;
 }
 
 .array-lab-feedback[data-state='read'] p {
-  color: var(--lab-ice);
+  color: var(--blue-dark);
 }
 
 .array-lab-feedback[data-state='write'] p,
 .array-lab-feedback[data-state='invalid'] p {
-  color: var(--lab-gold);
+  color: var(--lab-warning);
 }
 
 .array-lab-feedback[data-state='invalid'] {
-  border-color: #987845;
+  border-color: var(--lab-warning);
+  background: var(--lab-warning-surface);
 }
 
 .array-lab-boundary {
@@ -177,7 +177,7 @@
   padding: .35rem .1rem;
   border: 0;
   background: transparent;
-  color: var(--lab-ice);
+  color: var(--blue-dark);
   font-size: .875rem;
   font-weight: 700;
   text-decoration: underline;

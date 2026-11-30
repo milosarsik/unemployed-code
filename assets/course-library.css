@@ -1,18 +1,18 @@
 .library-home {
-  --library-night: #111622;
-  --library-cream: #f4f0e5;
-  --library-text: #171c25;
+  --library-paper: var(--white);
+  --library-cream: var(--paper);
+  --library-text: var(--ink);
 }
 
 .library-home .library-masthead {
   position: relative;
   isolation: isolate;
   overflow: clip;
-  border-bottom: 1px solid #293b52;
+  border-bottom: 1px solid var(--rule);
   background:
-    radial-gradient(ellipse at 37% 0%, #23304a 0, transparent 48%),
-    repeating-linear-gradient(117deg, transparent 0 9rem, #839cbd16 9rem calc(9rem + 1px)),
-    var(--library-night);
+    repeating-linear-gradient(117deg, transparent 0 9rem, #1638900b 9rem calc(9rem + 1px)),
+    radial-gradient(ellipse at 0% 100%, #e9e4d7 0, transparent 57%),
+    var(--library-paper);
 }
 
 .library-home .library-lead {
@@ -30,7 +30,7 @@
 }
 
 .library-home .library-intro h1 {
-  color: var(--library-cream);
+  color: var(--library-text);
   font-size: clamp(3.5rem, 6.85vw, 7rem);
   line-height: .88;
   letter-spacing: -.087em;
@@ -43,7 +43,7 @@
 .library-home .library-intro p {
   max-width: 25rem;
   margin-block: 1.55rem 1.65rem;
-  color: #c9d3e4;
+  color: var(--muted);
   font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
 }
 
@@ -68,9 +68,9 @@
   min-height: 46px;
   align-items: center;
   gap: .5rem;
-  color: var(--library-cream);
+  color: var(--library-text);
   font-weight: 700;
-  text-decoration-color: #92a4bc;
+  text-decoration-color: #8795b1;
   text-underline-offset: .27em;
 }
 
@@ -96,8 +96,9 @@
 }
 
 .course-still {
-  --pane-accent: #5bdcf6;
-  --pane-glow: #1741a9;
+  --pane-accent: #17417f;
+  --pane-glow: #c7e8f1;
+  --pane-paper: #e8f4f6;
   --pane-cut: clamp(3rem, 7vw, 6.4rem);
   position: relative;
   display: flex;
@@ -105,18 +106,20 @@
   align-items: end;
   justify-content: center;
   padding: 1.1rem .5rem clamp(2.25rem, 5.65vw, 5.2rem);
-  color: var(--library-cream);
+  color: var(--library-text);
   text-decoration: none;
 }
 
 .course-still-leetcode {
-  --pane-accent: #ffad66;
-  --pane-glow: #6a4351;
+  --pane-accent: #8b431e;
+  --pane-glow: #f6d8b8;
+  --pane-paper: #faeee0;
 }
 
 .course-still-interviews {
-  --pane-accent: #f28dcc;
-  --pane-glow: #5936a0;
+  --pane-accent: #80356d;
+  --pane-glow: #ebd4e9;
+  --pane-paper: #f6edf5;
 }
 
 .still-visual {
@@ -128,11 +131,10 @@
   overflow: hidden;
   clip-path: polygon(var(--pane-cut) 0, 100% 0, calc(100% - var(--pane-cut)) 100%, 0 100%);
   background:
-    linear-gradient(0deg, #0a111ceb, transparent 38%),
-    linear-gradient(132deg, #dde7ff18, transparent 47%),
-    repeating-linear-gradient(0deg, #e9f3ff10 0 1px, transparent 1px 2rem),
-    radial-gradient(ellipse at 51% 45%, var(--pane-glow), #151b2b 75%);
-  filter: saturate(.68) brightness(.82);
+    linear-gradient(0deg, var(--pane-paper), transparent 34%),
+    repeating-linear-gradient(0deg, #273c5312 0 1px, transparent 1px 2rem),
+    radial-gradient(ellipse at 51% 47%, var(--pane-glow), var(--pane-paper) 75%);
+  filter: saturate(.88);
   transition: filter .34s ease;
   pointer-events: none;
 }
@@ -151,11 +153,11 @@
 
 .course-still-dsa .still-visual,
 .course-still:is(:hover, :focus-visible) .still-visual {
-  filter: saturate(1.08) brightness(1.13);
+  filter: saturate(1.12);
 }
 
 .course-stills:has(.course-still:is(:hover, :focus-visible)) .course-still:not(:is(:hover, :focus-visible)) .still-visual {
-  filter: saturate(.42) brightness(.65);
+  filter: saturate(.62);
 }
 
 .course-still:focus-visible {
@@ -169,9 +171,8 @@
   max-width: 100%;
   padding-block: .55rem;
   border-block-start: 2px solid color-mix(in srgb, var(--pane-accent) 64%, transparent);
-  color: var(--library-cream);
+  color: var(--library-text);
   font: 700 clamp(.975rem, 1.55vw, 1.44rem)/1 var(--heading);
-  text-shadow: 0 2px .45rem #060811;
   overflow-wrap: anywhere;
   transition: border-color .2s ease, color .2s ease;
 }
@@ -217,7 +218,7 @@
 .catalog-intro p {
   max-width: 15rem;
   margin-block-start: 1rem;
-  color: #454f63;
+  color: var(--muted);
 }
 
 .library-home .course-grid {
@@ -256,8 +257,8 @@
   align-items: center;
   min-height: 11.5rem;
   padding: clamp(1.2rem, 2.65vw, 2.35rem);
-  border: 1px solid #c8c6bd;
-  background: #faf8f1;
+  border: 1px solid var(--rule);
+  background: var(--white);
   color: var(--library-text);
   text-decoration: none;
   transition: border-color .22s ease, background-color .22s ease;
@@ -317,7 +318,7 @@
 
 .library-home .course-card-copy > p {
   max-width: 46ch;
-  color: #424d60;
+  color: var(--muted);
 }
 
 .library-home .course-card-copy > .course-card-meta {

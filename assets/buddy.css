@@ -1,13 +1,15 @@
 .roaming-buddy {
   --pet-size: clamp(5.15rem, 7vw, 7.3rem);
-  --pet-accent: #5bdcf6;
+  --pet-accent: var(--blue);
+  --pet-surface: #fffdf7;
+  --pet-rule: #8795ad;
   position: fixed;
   inset: 0 auto auto 0;
   z-index: 6;
   display: grid;
   width: var(--pet-size);
   justify-items: center;
-  color: #f4f0e5;
+  color: var(--ink);
   pointer-events: none;
   transform: translate3d(var(--pet-x, 0), var(--pet-y, 0), 0);
 }
@@ -71,7 +73,7 @@
 
 .roaming-buddy-art img {
   object-fit: contain;
-  filter: drop-shadow(0 3px 4px #090b12da);
+  filter: drop-shadow(0 3px 4px #2334444d);
 }
 
 .roaming-buddy[data-scene='juggle'] [data-buddy-art='juggle'],
@@ -113,7 +115,7 @@
   height: 2.75rem;
   place-items: center;
   list-style: none;
-  color: #f4f0e5;
+  color: var(--ink);
   cursor: pointer;
 }
 
@@ -122,9 +124,9 @@
   width: 1.45rem;
   height: 1.45rem;
   place-items: center;
-  border: 1px solid #51657e;
+  border: 1px solid var(--pet-rule);
   border-radius: 50%;
-  background: #121821;
+  background: var(--pet-surface);
   font: 700 .95rem/1 var(--body, system-ui, sans-serif);
 }
 
@@ -134,10 +136,10 @@
   align-items: center;
   justify-content: center;
   padding: .2rem .55rem;
-  border: 1px solid #51657e;
+  border: 1px solid var(--pet-rule);
   border-radius: .2rem;
-  background: #121821;
-  color: #f4f0e5;
+  background: var(--pet-surface);
+  color: var(--ink);
   font: 700 .8rem/1.2 var(--body, system-ui, sans-serif);
   list-style: none;
   cursor: pointer;
@@ -154,9 +156,10 @@
   min-width: 11rem;
   gap: .24rem;
   padding: .24rem;
-  border: 1px solid #51657e;
+  border: 1px solid var(--pet-rule);
   border-radius: .25rem;
-  background: #121821;
+  background: var(--pet-surface);
+  box-shadow: 0 .4rem 1rem #23344424;
 }
 
 .roaming-buddy-settings:not([open]) > .roaming-buddy-menu {

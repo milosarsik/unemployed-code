@@ -1,15 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@400..700&display=swap');
 
 :root {
-  color-scheme: dark;
-  --paper: #171c25;
-  --white: #202733;
-  --ink: #f4f0e5;
-  --muted: #bec2cd;
-  --blue: #5bdcf6;
-  --blue-dark: #a9eefb;
-  --ice: #223e49;
-  --rule: #404a5a;
+  color-scheme: light;
+  --paper: #f4f0e5;
+  --white: #fbf8ef;
+  --ink: #171c25;
+  --muted: #445166;
+  --blue: #052bcb;
+  --blue-dark: #162b84;
+  --ice: #e8f4fb;
+  --rule: #cac6ba;
   --ue-gold: #ffad66;
   --ue-lavender: #b493ff;
   --ue-pink: #f28dcc;
@@ -84,11 +84,11 @@ img { display: block; max-width: 100%; }
 .video-section { margin-bottom: 2.15rem; }
 .video-placeholder { display: flex; align-items: center; gap: .85rem; min-height: 4.65rem; padding: .9rem 1rem; border: 1px dashed #8c9edd; border-radius: .5rem; background: var(--ice); color: var(--blue-dark); }
 .video-placeholder .play-icon { flex: 0 0 auto; }
-.video-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .55rem; background: var(--ink); }
-.code-snippet { margin-block: 1rem; border-radius: .55rem; background: #151d3d; color: #edf2ff; }
-.code-head { display: flex; align-items: center; justify-content: space-between; padding: .28rem .75rem .28rem 1rem; border-bottom: 1px solid #5b6b9e; font: .8125rem var(--mono); }
+.video-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: .55rem; background: var(--white); }
+.code-snippet { margin-block: 1rem; border-radius: .55rem; background: #f0f2f5; color: var(--ink); }
+.code-head { display: flex; align-items: center; justify-content: space-between; padding: .28rem .75rem .28rem 1rem; border-bottom: 1px solid #bac4d2; font: .8125rem var(--mono); }
 .code-head button { min-height: 44px; padding: .22rem .55rem; border: 0; border-radius: .3rem; color: inherit; background: transparent; font: inherit; }
-.code-head button:hover { background: #303e71; }
+.code-head button:hover { background: #e2e9f6; }
 .code-snippet pre { margin: 0; padding: 1rem; overflow: auto; font: .875rem/1.65 var(--mono); }
 .missing-post { padding-block: 5rem; }
 .missing-post h1 { margin-bottom: .6rem; font-size: clamp(2rem, 7vw, 4rem); }
