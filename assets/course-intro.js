@@ -22,12 +22,11 @@
   const lines = [...intro.querySelectorAll('.course-intro-line')];
   const letterCounts = lines.map((line) => line.textContent.trim().length);
   const soundControl = intro.querySelector('[data-intro-sound]');
-  const skip = intro.querySelector('[data-intro-skip]');
   const sound = window.createCourseIntroSound?.();
   const viewport = window.visualViewport;
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
-  const keyIntervals = [112, 146, 105, 130, 99, 141, 106, 125, 142, 295, 130, 148, 110];
+  const keyIntervals = [95, 120, 88, 108, 83, 118, 89, 105, 119, 240, 108, 123, 92];
   let timer;
   let soundOn = false;
   let replayed = false;
@@ -45,11 +44,6 @@
 
   function close() {
     if (intro.open) intro.close();
-  }
-
-  function skipIntro() {
-    focusMain = true;
-    close();
   }
 
   function playIntro(initialDelay) {
@@ -78,13 +72,13 @@
           if (soundOn) sound.play({ enter: true });
           timer = window.setTimeout(() => {
             intro.setAttribute('data-exiting', '');
-            timer = window.setTimeout(close, 230);
-          }, 630);
-        }, 400);
+            timer = window.setTimeout(close, 190);
+          }, 480);
+        }, 270);
         return;
       }
 
-      const delay = keyIntervals[step] ?? 125;
+      const delay = keyIntervals[step] ?? 110;
       step += 1;
       if (letters === count) {
         timer = window.setTimeout(() => {
@@ -111,9 +105,9 @@
 
   intro.addEventListener('cancel', (event) => {
     event.preventDefault();
-    skipIntro();
+    focusMain = true;
+    close();
   }, options);
-  skip.addEventListener('click', skipIntro, options);
   soundControl.hidden = !sound;
   soundControl.addEventListener('click', async () => {
     if (!sound || intro.hasAttribute('data-exiting')) return;
@@ -130,7 +124,7 @@
     soundControl.textContent = enabled ? 'Mute sound' : 'Sound unavailable';
     if (enabled && !replayed) {
       replayed = true;
-      playIntro(140);
+      playIntro(110);
     }
   }, options);
   window.addEventListener('pagehide', close, options);
@@ -154,5 +148,5 @@
   try {
     window.sessionStorage.setItem(storageKey, 'seen');
   } catch { /* The animation can finish without storage. */ }
-  playIntro(690);
+  playIntro(550);
 })();

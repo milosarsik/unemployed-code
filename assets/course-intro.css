@@ -115,7 +115,7 @@ body:has(.course-splash[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .course-splash { transition: opacity .22s ease-out; }
+  .course-splash { transition: opacity .18s ease-out; }
   .course-splash[data-exiting] { opacity: 0; }
 }
 
