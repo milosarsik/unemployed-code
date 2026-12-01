@@ -1,0 +1,144 @@
+.course-splash {
+  --intro-viewport: var(--intro-viewport-height, 100vh);
+  position: fixed;
+  inset: var(--intro-viewport-top, 0px) 0 auto;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  height: var(--intro-viewport);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: max(.9rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+    max(.9rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 0;
+  background:
+    radial-gradient(ellipse at center, #e3eafe 0, transparent 59%),
+    repeating-linear-gradient(0deg, transparent 0 15px, #29387909 15px 16px),
+    var(--paper);
+  color: var(--ink);
+}
+
+@supports (height: 100dvh) {
+  .course-splash { --intro-viewport: var(--intro-viewport-height, 100dvh); }
+}
+
+.course-splash:not([open]) { display: none; }
+.course-splash::backdrop { background: transparent; }
+body:has(.course-splash[open]) { overflow: hidden; }
+
+.course-intro-stage {
+  display: grid;
+  place-items: center;
+}
+
+.course-intro-mark {
+  container-type: inline-size;
+  display: grid;
+  justify-items: center;
+  gap: clamp(.35rem, 1.2vw, .7rem);
+  width: min(100%, 28rem, calc(var(--intro-viewport) * 1.12));
+}
+
+.course-intro-line {
+  --intro-reveal: 0%;
+  position: relative;
+  width: 100%;
+}
+
+.course-intro-line-code {
+  width: 43%;
+  color: var(--blue);
+}
+
+.course-intro-letters {
+  display: block;
+  clip-path: inset(0 calc(100% - var(--intro-reveal)) 0 0);
+  font: 700 clamp(1.25rem, 6.5vw, 4.2rem)/1 var(--mono);
+  font-size: 16cqi;
+  text-align: center;
+  white-space: nowrap;
+}
+
+@supports (mask-image: url('uc-wordmark.webp')) or (-webkit-mask-image: url('uc-wordmark.webp')) {
+  .course-intro-letters {
+    font-size: 0;
+    background: currentColor;
+  }
+
+  .course-intro-line-name .course-intro-letters {
+    aspect-ratio: 841 / 110;
+    -webkit-mask: url('uc-wordmark.webp') left top / 100% auto no-repeat;
+    mask: url('uc-wordmark.webp') left top / 100% auto no-repeat;
+  }
+
+  .course-intro-line-code .course-intro-letters {
+    aspect-ratio: 500 / 160;
+    -webkit-mask: url('uc-wordmark.webp') left bottom / 168.2% auto no-repeat;
+    mask: url('uc-wordmark.webp') left bottom / 168.2% auto no-repeat;
+  }
+}
+
+.course-intro-line[data-typing]::after {
+  position: absolute;
+  inset-block: 6% 8%;
+  inset-inline-start: var(--intro-reveal);
+  width: clamp(2px, .55vw, 5px);
+  margin-inline-start: .1rem;
+  background: var(--blue);
+  content: '';
+  pointer-events: none;
+}
+
+.course-intro-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem;
+}
+
+.course-intro-controls button {
+  min-height: 44px;
+  padding: .45rem .8rem;
+  border: 1px solid #939fb1;
+  border-radius: .25rem;
+  background: var(--white);
+  color: var(--blue-dark);
+  font: 600 .875rem/1.35 var(--mono);
+}
+
+.course-intro-controls button:is(:hover, :focus-visible) {
+  border-color: var(--blue);
+  background: var(--ice);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .course-splash { transition: opacity .22s ease-out; }
+  .course-splash[data-exiting] { opacity: 0; }
+}
+
+@media (max-height: 25rem) {
+  .course-intro-controls { margin-block-start: .6rem; }
+}
+
+@media (forced-colors: active) {
+  .course-splash { background: Canvas; color: CanvasText; }
+
+  .course-intro-line-code { color: CanvasText; }
+
+  .course-intro-line .course-intro-letters {
+    aspect-ratio: auto;
+    font-size: clamp(1.25rem, 6.5vw, 4.2rem);
+    font-size: 16cqi;
+    background: none;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .course-intro-line[data-typing]::after {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}

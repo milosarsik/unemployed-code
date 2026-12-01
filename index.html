@@ -14,6 +14,9 @@
   <link rel="stylesheet" href="./assets/course-scenes.css?v=cube-mask">
   <link rel="stylesheet" href="./assets/navigation.css?v=wordmark-balance">
   <link rel="stylesheet" href="./assets/course-ambient.css">
+  <link rel="stylesheet" href="./assets/course-intro.css">
+  <script defer src="./assets/intro-sound.js"></script>
+  <script defer src="./assets/course-intro.js"></script>
   <script defer src="./assets/articles.js?v=lesson-resources"></script>
   <script defer src="./assets/checks.js?v=static-arrays"></script>
   <script defer src="./assets/site.js?v=lesson-rail"></script>
@@ -21,6 +24,22 @@
   <script defer src="./assets/course-ambient.js"></script>
 </head>
 <body class="unemployed library-home" id="top">
+  <dialog class="course-splash" aria-label="Unemployed Code introduction">
+    <div class="course-intro-stage">
+      <div class="course-intro-mark" aria-hidden="true">
+        <span class="course-intro-line course-intro-line-name">
+          <span class="course-intro-letters">UNEMPLOYED</span>
+        </span>
+        <span class="course-intro-line course-intro-line-code">
+          <span class="course-intro-letters">CODE</span>
+        </span>
+      </div>
+    </div>
+    <div class="course-intro-controls">
+      <button type="button" data-intro-sound>Enable sound</button>
+      <button type="button" data-intro-skip autofocus>Skip intro</button>
+    </div>
+  </dialog>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -62,7 +81,7 @@
     </div>
   </header>
 
-  <main id="main">
+  <main id="main" tabindex="-1">
     <canvas class="course-ambient" data-course-ambient aria-hidden="true"></canvas>
     <section class="library-masthead" aria-labelledby="library-title">
       <div class="wrap library-lead">
